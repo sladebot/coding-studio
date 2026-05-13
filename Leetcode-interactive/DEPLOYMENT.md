@@ -14,6 +14,11 @@ Set these secrets in that environment:
 
 Do not use `VERCEL_USERNAME` and `VERCEL_PASSWORD` for CI deploys. The Vercel CLI uses token-based authentication for non-interactive deployments.
 
+Current local Vercel project IDs:
+
+- `VERCEL_ORG_ID`: `team_07jqxUvu6RBgtreRL4HpGaWK`
+- `VERCEL_PROJECT_ID`: `prj_thNFdxnmdMAFy1KjrTouVU5y7Jwa`
+
 The Vercel app itself also needs these production environment variables:
 
 - `ACCESS_PASSWORD`
