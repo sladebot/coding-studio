@@ -1377,6 +1377,10 @@ function bindEvents() {
       window.prompt("Copy your prep data:", payload);
     }
   });
+  $("#logoutButton").addEventListener("click", async () => {
+    await fetch("/api/logout", { method: "POST" }).catch(() => {});
+    window.location.href = "/login.html";
+  });
 }
 
 function render() {
