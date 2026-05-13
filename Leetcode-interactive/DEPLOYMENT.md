@@ -2,13 +2,17 @@
 
 Production is deployed to Vercel from GitHub Actions on every push to `main`.
 
-## Required GitHub Secrets
+## Required GitHub Environment Secrets
 
-Set these in the GitHub repository:
+The workflow uses the GitHub Actions environment named `vercel`.
+
+Set these secrets in that environment:
 
 - `VERCEL_TOKEN`
 - `VERCEL_ORG_ID`
 - `VERCEL_PROJECT_ID`
+
+Do not use `VERCEL_USERNAME` and `VERCEL_PASSWORD` for CI deploys. The Vercel CLI uses token-based authentication for non-interactive deployments.
 
 The Vercel app itself also needs these production environment variables:
 
