@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/run-python",
+      "destination": "/api/run-python"
+    }
+  ]
+}
