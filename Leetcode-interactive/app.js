@@ -1,5 +1,4 @@
 const STORAGE_KEY = "codingPracticeStudio.v1";
-const LEGACY_STORAGE_KEY = "waymoMayPrep.v1";
 
 const seedPlan = [
   {
@@ -785,7 +784,7 @@ const $ = (selector) => document.querySelector(selector);
 
 function loadState() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || "{}";
+    const saved = localStorage.getItem(STORAGE_KEY) || "{}";
     const parsed = JSON.parse(saved);
     if (parsed.codeLanguage !== "python") {
       parsed.codeByProblem = {};
@@ -801,7 +800,6 @@ function saveState() {
   const persisted = { ...state };
   delete persisted.timerSeconds;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
-  localStorage.removeItem(LEGACY_STORAGE_KEY);
 }
 
 function allPhases() {

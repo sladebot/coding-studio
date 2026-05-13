@@ -1,4 +1,4 @@
-# Waymo 3-Week Coding Plan (45 min Python Screen)
+# Leetcode Interactive Coding Plan (45 min Python Screen)
 
 ## Goal
 Solve common medium problems in 25–30 minutes with clean Python, then use remaining time to test and discuss tradeoffs.
