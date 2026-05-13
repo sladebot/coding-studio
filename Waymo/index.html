@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coding Practice Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal coding practice</p>
+        <h1>Coding Practice Studio</h1>
+      </div>
+      <div class="top-actions">
+        <button class="ghost-button" id="exportData">Export</button>
+        <button class="icon-button danger" id="resetProgress" title="Reset saved progress" aria-label="Reset saved progress">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Prep navigation">
+        <section class="progress-panel">
+          <div class="progress-header">
+            <span>Overall Completion</span>
+            <strong id="overallPercent">0%</strong>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="overallBar"></span></div>
+          <p id="progressSummary">0 of 0 problems completed</p>
+        </section>
+
+        <nav class="phase-tabs" id="phaseTabs" aria-label="Plan phases"></nav>
+
+        <section class="quick-list">
+          <div class="section-head compact">
+            <h2>Priority List</h2>
+            <span id="priorityCount">0 done</span>
+          </div>
+          <ol id="priorityList"></ol>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <section class="phase-head">
+          <div>
+            <p class="eyebrow" id="phaseDate">May 12-16</p>
+            <h2 id="phaseTitle">Core Coding Week</h2>
+            <p id="phaseSummary">Focused daily practice before the coding screen.</p>
+          </div>
+          <div class="phase-score">
+            <span id="phaseCompleted">0/0</span>
+            <small>problems done</small>
+          </div>
+        </section>
+
+        <div class="focus-strip" id="focusStrip" aria-label="Focus patterns"></div>
+
+        <section class="planner-grid">
+          <div class="calendar-panel">
+            <div class="section-head">
+              <h3>Daily Steps</h3>
+              <div class="segmented" id="dayTabs" role="tablist" aria-label="Days"></div>
+            </div>
+            <article class="day-card">
+              <div class="day-topline">
+                <div>
+                  <p class="eyebrow" id="dayTime">60-90 min</p>
+                  <h4 id="dayTitle">Binary Search Patterns</h4>
+                </div>
+                <span class="date-pill" id="dayDate">Wed May 13</span>
+              </div>
+              <ul class="task-list" id="taskList"></ul>
+              <div class="micro-drill">
+                <strong>Focus</strong>
+                <p id="dayFocus">Keep answer while using left <= right.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="timer-panel">
+            <div class="timer-display" id="timerDisplay">45:00</div>
+            <div class="timer-controls">
+              <button id="startTimer">Start</button>
+              <button id="pauseTimer" class="secondary-button">Pause</button>
+              <button id="resetTimer" class="secondary-button">Reset</button>
+            </div>
+            <div class="strategy" id="strategyList"></div>
+          </div>
+        </section>
+
+        <section class="practice-grid">
+          <div class="practice-panel">
+            <div class="section-head">
+              <h3>Problems</h3>
+              <div class="button-row">
+                <button id="pickProblem" class="secondary-button">Pick one</button>
+                <button id="showAddProblem" class="secondary-button">Add problem</button>
+              </div>
+            </div>
+            <div class="problem-list" id="problemList"></div>
+          </div>
+
+          <div class="coding-panel">
+            <div class="section-head">
+              <h3>Step-by-step Coding</h3>
+              <span class="selected-label" id="selectedProblemLabel">No problem selected</span>
+            </div>
+            <section class="visual-card" aria-label="Problem visual explanation">
+              <div class="visual-stage" id="visualStage"></div>
+              <div class="visual-copy">
+                <p class="eyebrow" id="visualPattern">Pattern</p>
+                <h4 id="visualTitle">Visual Model</h4>
+                <p id="visualSummary">Select a problem to see the mental model.</p>
+                <ol id="visualSteps"></ol>
+                <div class="animation-controls">
+                  <button id="visualPrev" class="secondary-button" type="button">Prev</button>
+                  <button id="animateVisual" type="button">Play</button>
+                  <button id="visualNext" class="secondary-button" type="button">Next</button>
+                  <span id="visualCounter">1/1</span>
+                </div>
+                <p class="frame-note" id="visualFrameNote">Use the controls to walk through the solution.</p>
+              </div>
+            </section>
+            <section class="runner-card" aria-label="Code editor and test runner">
+              <div class="section-head compact">
+                <h4>Code + Tests</h4>
+                <div class="button-row">
+                  <button id="resetCode" class="secondary-button" type="button">Reset stub</button>
+                  <button id="runTests" type="button">Run tests</button>
+                </div>
+              </div>
+              <div class="editor-shell">
+                <div class="editor-gutter" aria-hidden="true" id="editorGutter">1</div>
+                <textarea id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea>
+              </div>
+              <div class="test-output" id="testOutput">Select a supported coding problem and run the sample tests.</div>
+            </section>
+            <section class="codex-card" aria-label="Codex question helper">
+              <div class="section-head compact">
+                <h4>Ask Codex</h4>
+                <button id="copyCodexPrompt" class="secondary-button" type="button">Copy prompt</button>
+              </div>
+              <textarea id="codexQuestion" rows="4" placeholder="Ask about the current problem, your approach, a bug, or complexity."></textarea>
+              <div class="test-output neutral" id="codexPromptPreview">Your prompt will include the selected problem, pattern, code, and latest test output.</div>
+            </section>
+            <div class="step-list" id="codingSteps"></div>
+            <label class="field-label" for="scratchpad">Solution scratchpad</label>
+            <textarea id="scratchpad" rows="11" spellcheck="false" placeholder="Clarify assumptions, sketch approach, then code or paste your final Python solution here."></textarea>
+          </div>
+        </section>
+
+        <section class="add-panel" id="addPanel" hidden>
+          <div class="section-head">
+            <h3>Add Topic or Problem</h3>
+            <button id="hideAddProblem" class="secondary-button">Close</button>
+          </div>
+          <form id="addProblemForm" class="add-form">
+            <label>
+              Topic
+              <input id="topicInput" name="topic" required placeholder="e.g. DP, Union Find, Trie">
+            </label>
+            <label>
+              Problem
+              <input id="problemInput" name="problem" required placeholder="e.g. 300. Longest Increasing Subsequence">
+            </label>
+            <label>
+              Focus note
+              <input id="focusInput" name="focus" placeholder="What should you practice on this problem?">
+            </label>
+            <label>
+              Phase
+              <select id="phaseInput" name="phase"></select>
+            </label>
+            <button type="submit">Add to Plan</button>
+          </form>
+        </section>
+
+        <section class="notes-panel">
+          <div class="section-head">
+            <h3>Weak Areas & Interview Notes</h3>
+            <button id="clearNotes" class="secondary-button">Clear</button>
+          </div>
+          <textarea id="notes" rows="7" placeholder="Track missed edge cases, slow patterns, and problems to redo on May 20."></textarea>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
