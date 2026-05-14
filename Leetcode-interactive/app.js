@@ -417,6 +417,169 @@ const problemVisualMap = {
   "Design fraud/spam classifier": "mlSystem"
 };
 
+const problemBriefs = {
+  "994. Rotting Oranges": {
+    url: "https://leetcode.com/problems/rotting-oranges/",
+    goal: "Given a grid of empty cells, fresh oranges, and rotten oranges, compute how many minutes it takes for rot to spread to every reachable fresh orange. Return -1 if any fresh orange is isolated.",
+    input: "grid: List[List[int]] where 0 is empty, 1 is fresh, and 2 is rotten.",
+    output: "Minimum minutes until no fresh oranges remain, or -1.",
+    edges: ["No fresh oranges at the start", "Multiple rotten sources", "Fresh oranges blocked by empty cells", "Single-cell grid"],
+    hints: ["Use multi-source BFS", "Seed the queue with all rotten oranges", "Track fresh count and decrement when rotting"]
+  },
+  "1091. Shortest Path in Binary Matrix": {
+    url: "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+    goal: "Find the length of the shortest clear path from the top-left cell to the bottom-right cell in a square binary grid, moving in eight directions.",
+    input: "grid: List[List[int]] where 0 is open and 1 is blocked.",
+    output: "Shortest path length measured in visited cells, or -1 if no path exists.",
+    edges: ["Start cell blocked", "End cell blocked", "1x1 grid", "Diagonal movement is required"],
+    hints: ["Use BFS because each move has equal cost", "Mark visited when enqueuing", "Store distance with the queue item or process by levels"]
+  },
+  "34. Find First and Last Position of Element": {
+    url: "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+    goal: "In a sorted array, locate the first and last index where target appears.",
+    input: "nums: List[int], target: int.",
+    output: "[first_index, last_index], or [-1, -1] if target is absent.",
+    edges: ["Empty array", "Target appears once", "Target at either boundary", "Target missing between values"],
+    hints: ["Run binary search twice", "When you find target, keep searching left for first position", "Search right for last position"]
+  },
+  "875. Koko Eating Bananas": {
+    url: "https://leetcode.com/problems/koko-eating-bananas/",
+    goal: "Find the slowest integer eating speed that allows all banana piles to be finished within the given number of hours.",
+    input: "piles: List[int], h: int.",
+    output: "Minimum valid speed as an integer.",
+    edges: ["One pile", "Hours equal number of piles", "Very large pile sizes", "Answer equals max pile"],
+    hints: ["Binary search the answer", "Feasibility is total hours at a candidate speed", "Use ceiling division for each pile"]
+  },
+  "3. Longest Substring Without Repeating Characters": {
+    url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    goal: "Find the maximum length of a contiguous substring containing no repeated characters.",
+    input: "s: str.",
+    output: "Length of the longest duplicate-free substring.",
+    edges: ["Empty string", "All same character", "Repeated character outside current window", "Unicode or mixed characters if allowed"],
+    hints: ["Use a sliding window", "Move right to include characters", "Move left past duplicates", "Track last seen index or counts"]
+  },
+  "424. Longest Repeating Character Replacement": {
+    url: "https://leetcode.com/problems/longest-repeating-character-replacement/",
+    goal: "Find the longest substring that can be turned into all one repeated character using at most k replacements.",
+    input: "s: str, k: int.",
+    output: "Maximum valid window length.",
+    edges: ["k is 0", "String already uniform", "k larger than needed", "Window validity changes after shrink"],
+    hints: ["Maintain character counts in the window", "Window is valid when length - max_count <= k", "Only shrink when invalid"]
+  },
+  "215. Kth Largest Element in an Array": {
+    url: "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    goal: "Return the kth largest value in an unsorted array.",
+    input: "nums: List[int], k: int.",
+    output: "The kth largest integer.",
+    edges: ["Duplicate values", "k is 1", "k equals array length", "Negative numbers"],
+    hints: ["A size-k min heap keeps the k largest values", "The heap root becomes the answer", "Quickselect is another common approach"]
+  },
+  "973. K Closest Points to Origin": {
+    url: "https://leetcode.com/problems/k-closest-points-to-origin/",
+    goal: "Return any k points with the smallest Euclidean distance from the origin.",
+    input: "points: List[List[int]], k: int.",
+    output: "A list of k closest points; order usually does not matter.",
+    edges: ["Ties in distance", "k equals number of points", "Negative coordinates", "Origin point included"],
+    hints: ["Compare squared distance to avoid square roots", "Use heap or sort", "For heap, choose whether to keep size k or pop k times"]
+  },
+  "200. Number of Islands": {
+    url: "https://leetcode.com/problems/number-of-islands/",
+    goal: "Count connected groups of land cells in a grid, where land connects horizontally and vertically.",
+    input: "grid: List[List[str]] with '1' for land and '0' for water.",
+    output: "Number of islands.",
+    edges: ["Empty or all-water grid", "All land", "Thin diagonal-only contact does not connect", "Mutating grid vs visited set"],
+    hints: ["Scan every cell", "Start BFS/DFS when unvisited land is found", "Mark the entire component visited"]
+  },
+  "542. 01 Matrix": {
+    url: "https://leetcode.com/problems/01-matrix/",
+    goal: "For every cell in a binary matrix, compute the distance to the nearest zero.",
+    input: "mat: List[List[int]] containing 0 and 1.",
+    output: "Matrix of equal size with nearest-zero distances.",
+    edges: ["All zeros", "Zeros at borders", "Large matrix", "Avoid running BFS from every one"],
+    hints: ["Use multi-source BFS from every zero", "Initialize one cells as unvisited", "First visit gives shortest distance"]
+  },
+  "207. Course Schedule": {
+    url: "https://leetcode.com/problems/course-schedule/",
+    goal: "Determine whether all courses can be completed given prerequisite pairs.",
+    input: "numCourses: int, prerequisites: List[List[int]].",
+    output: "True if there is no prerequisite cycle, otherwise False.",
+    edges: ["No prerequisites", "Self-cycle", "Disconnected course groups", "Duplicate edges"],
+    hints: ["Model courses as a directed graph", "Use indegree and topological sort", "Processed count must equal numCourses"]
+  },
+  "787. Cheapest Flights Within K Stops": {
+    url: "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+    goal: "Find the cheapest flight cost from source to destination using at most k intermediate stops.",
+    input: "n: int, flights: List[List[int]], src: int, dst: int, k: int.",
+    output: "Minimum price, or -1 if no route satisfies the stop limit.",
+    edges: ["Direct flight only", "Cheaper path with too many stops", "Destination unreachable", "Cycles in flight graph"],
+    hints: ["Track both cost and stops", "Dijkstra-style heap needs stop-aware state", "Bellman-Ford for k+1 edges is also common"]
+  },
+  "743. Network Delay Time": {
+    url: "https://leetcode.com/problems/network-delay-time/",
+    goal: "Given directed weighted edges and a starting node, find when all nodes receive the signal.",
+    input: "times: List[List[int]], n: int, k: int.",
+    output: "Maximum shortest-path distance from k, or -1 if some node is unreachable.",
+    edges: ["Unreachable node", "Single node", "Multiple outgoing edges", "Stale heap entries"],
+    hints: ["Use Dijkstra because weights are non-negative", "Build adjacency list", "Answer is max finalized distance"]
+  },
+  "733. Flood Fill": {
+    url: "https://leetcode.com/problems/flood-fill/",
+    goal: "Recolor the connected component containing the starting pixel, using four-direction connectivity and matching the original color.",
+    input: "image: List[List[int]], sr: int, sc: int, color: int.",
+    output: "The modified image.",
+    edges: ["New color equals original color", "Starting pixel at border", "Single pixel image", "Large connected area"],
+    hints: ["Store original color before changing", "Use BFS or DFS", "Only visit same-color neighbors"]
+  },
+  "704. Binary Search": {
+    url: "https://leetcode.com/problems/binary-search/",
+    goal: "Find a target value in a sorted array using logarithmic search.",
+    input: "nums: List[int], target: int.",
+    output: "Index of target, or -1 if absent.",
+    edges: ["Empty array", "Target at first or last index", "Target not present", "Single-element array"],
+    hints: ["Use left <= right", "Compute mid safely", "Move the correct bound after comparison"]
+  },
+  "286. Walls and Gates": {
+    url: "https://leetcode.com/problems/walls-and-gates/",
+    goal: "Fill each empty room with its distance to the nearest gate while leaving walls unchanged.",
+    input: "rooms: List[List[int]] with walls, gates, and empty rooms.",
+    output: "Modify the grid in-place with nearest gate distances.",
+    edges: ["No gates", "Rooms blocked by walls", "Multiple gates", "Already-filled gates"],
+    hints: ["Use multi-source BFS from every gate", "First visit to a room is the nearest gate", "Write distance directly into the grid"]
+  },
+  "417. Pacific Atlantic Water Flow": {
+    url: "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+    goal: "Find cells from which water can flow to both oceans based on neighboring heights.",
+    input: "heights: List[List[int]].",
+    output: "Coordinates that can reach both ocean borders.",
+    edges: ["Single row or column", "Flat grid", "Strictly increasing or decreasing heights", "Avoid per-cell DFS duplication"],
+    hints: ["Reverse the flow: start from ocean borders", "A reverse move can go to equal or higher height", "Intersect Pacific-reachable and Atlantic-reachable sets"]
+  },
+  "199. Binary Tree Right Side View": {
+    url: "https://leetcode.com/problems/binary-tree-right-side-view/",
+    goal: "Return the values visible when viewing a binary tree from the right side.",
+    input: "root: Optional[TreeNode].",
+    output: "List of rightmost values by depth.",
+    edges: ["Empty tree", "Only left children", "Only right children", "Mixed missing children"],
+    hints: ["Use BFS by level and take the last node", "DFS right-first can record first node at each depth", "Track depth explicitly"]
+  },
+  "721. Accounts Merge": {
+    url: "https://leetcode.com/problems/accounts-merge/",
+    goal: "Merge accounts that belong to the same person when they share at least one email address.",
+    input: "accounts: List[List[str]] where first item is a name and the rest are emails.",
+    output: "Merged accounts with sorted emails.",
+    edges: ["Same name but unrelated emails", "Multiple accounts chained by shared emails", "Duplicate emails", "Sorting output emails"],
+    hints: ["Use union-find over emails", "Map each email to a name", "Group emails by representative root"]
+  },
+  "1162. As Far from Land as Possible": {
+    url: "https://leetcode.com/problems/as-far-from-land-as-possible/",
+    goal: "Find the water cell whose distance to the nearest land cell is as large as possible.",
+    input: "grid: List[List[int]] with 1 as land and 0 as water.",
+    output: "Maximum nearest-land distance, or -1 if no valid water/land mix exists.",
+    edges: ["All land", "All water", "Single land source", "Multiple land sources"],
+    hints: ["Use multi-source BFS from all land", "Last water layer reached has the maximum distance", "Return -1 for all-land or all-water"]
+  }
+};
+
 function frameSvg(key, step) {
   if (key === "binarySearch") return binarySearchFrame(step);
   if (key === "slidingWindow") return slidingWindowFrame(step);
@@ -1177,6 +1340,7 @@ function renderCodingPanel() {
   if (selected && !state.selectedProblem) setSelectedProblem(selected);
   const selectedId = problemId(selected);
   $("#selectedProblemLabel").textContent = selected || "No problem selected";
+  renderProblemBrief();
   renderVisualModel();
   const list = $("#codingSteps");
   list.innerHTML = "";
@@ -1193,6 +1357,58 @@ function renderCodingPanel() {
     list.appendChild(item);
   });
   $("#scratchpad").value = state.scratchpads[selectedId] || "";
+}
+
+function renderProblemBrief() {
+  const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
+  const harness = getHarness(selected);
+  const brief = problemBriefs[selected] || {
+    url: "#",
+    goal: "Custom practice item. Add your own problem details in app.js when you want a full built-in brief.",
+    input: "Custom input.",
+    output: "Custom output.",
+    edges: ["Define edge cases before coding."],
+    hints: ["Identify the pattern first.", "Write a small test before implementing."]
+  };
+  $("#problemGoal").textContent = brief.goal;
+  $("#problemInput").textContent = brief.input;
+  $("#problemOutput").textContent = brief.output;
+  const link = $("#leetcodeLink");
+  link.href = brief.url;
+  link.hidden = brief.url === "#";
+
+  const edges = $("#problemEdges");
+  edges.innerHTML = "";
+  brief.edges.forEach((edge) => {
+    const item = document.createElement("li");
+    item.textContent = edge;
+    edges.appendChild(item);
+  });
+
+  const hints = $("#problemHints");
+  hints.innerHTML = "";
+  brief.hints.forEach((hint) => {
+    const item = document.createElement("li");
+    item.textContent = hint;
+    hints.appendChild(item);
+  });
+
+  const examples = $("#problemExamples");
+  examples.innerHTML = "";
+  if (!harness) {
+    examples.textContent = "No built-in sample tests yet.";
+    return;
+  }
+  harness.tests.forEach((test, index) => {
+    const row = document.createElement("div");
+    row.className = "example-row";
+    row.innerHTML = `
+      <span>Example ${index + 1}</span>
+      <code>input ${escapeHtml(formatValue(test.args))}</code>
+      <code>output ${escapeHtml(formatValue(test.expected))}</code>
+    `;
+    examples.appendChild(row);
+  });
 }
 
 function renderPriority() {

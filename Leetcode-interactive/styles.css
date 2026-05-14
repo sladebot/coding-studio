@@ -543,6 +543,105 @@ textarea:focus-visible {
   gap: 14px;
 }
 
+.brief-card {
+  background: #fffaf0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+}
+
+.brief-card p {
+  color: var(--muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.text-link {
+  background: var(--blue-soft);
+  border-radius: 999px;
+  color: #1d3e5f;
+  font-size: 0.8rem;
+  font-weight: 850;
+  padding: 7px 10px;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  background: #cbddea;
+}
+
+.brief-meta {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.brief-meta div,
+.brief-columns > div,
+.brief-examples {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.brief-meta dt,
+.brief-columns strong,
+.brief-examples strong {
+  color: var(--ink);
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 850;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.brief-meta dd {
+  color: var(--muted);
+  line-height: 1.42;
+  margin: 0;
+}
+
+.brief-columns {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.brief-columns ul {
+  color: var(--muted);
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.brief-examples {
+  display: grid;
+  gap: 8px;
+}
+
+.example-row {
+  display: grid;
+  gap: 5px;
+}
+
+.example-row span {
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 850;
+}
+
+.example-row code {
+  color: var(--muted);
+  font-family: "SF Mono", Consolas, ui-monospace, monospace;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
 .visual-card {
   background: var(--panel-strong);
   border: 1px solid var(--line);
@@ -977,6 +1076,11 @@ textarea {
   }
 
   .visual-card {
+    grid-template-columns: 1fr;
+  }
+
+  .brief-meta,
+  .brief-columns {
     grid-template-columns: 1fr;
   }
 }

@@ -108,6 +108,37 @@
               <h3>Step-by-step Coding</h3>
               <span class="selected-label" id="selectedProblemLabel">No problem selected</span>
             </div>
+            <section class="brief-card" aria-label="Problem brief">
+              <div class="section-head compact">
+                <h4>Problem Brief</h4>
+                <a id="leetcodeLink" class="text-link" href="#" target="_blank" rel="noreferrer">Open LeetCode</a>
+              </div>
+              <p id="problemGoal">Select a problem to see the brief.</p>
+              <dl class="brief-meta">
+                <div>
+                  <dt>Input</dt>
+                  <dd id="problemInput">-</dd>
+                </div>
+                <div>
+                  <dt>Output</dt>
+                  <dd id="problemOutput">-</dd>
+                </div>
+              </dl>
+              <div class="brief-columns">
+                <div>
+                  <strong>Edge cases</strong>
+                  <ul id="problemEdges"></ul>
+                </div>
+                <div>
+                  <strong>Approach hints</strong>
+                  <ul id="problemHints"></ul>
+                </div>
+              </div>
+              <div class="brief-examples">
+                <strong>Sample tests</strong>
+                <div id="problemExamples"></div>
+              </div>
+            </section>
             <section class="visual-card" aria-label="Problem visual explanation">
               <div class="visual-stage" id="visualStage"></div>
               <div class="visual-copy">
