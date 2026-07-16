@@ -1,209 +1,5 @@
-const STORAGE_KEY = "codingPracticeStudio.v1";
+const STORAGE_KEY = "leetcodeStagedSolver.v1";
 
-const seedPlan = [
-  {
-    id: "core",
-    title: "Core Coding Week",
-    date: "May 12-16",
-    summary: "The highest return coding patterns for a focused technical interview screen.",
-    focus: ["BFS on grids", "Binary search", "Sliding window", "Heap", "Topological sort"],
-    days: [
-      {
-        id: "may12",
-        label: "Tue",
-        date: "Tue May 12",
-        title: "BFS / Grid Refresh",
-        time: "1-2 problems",
-        focus: "Queue initialization, level BFS, distance tracking, blocked starts, already solved grids.",
-        tasks: ["994. Rotting Oranges", "1091. Shortest Path in Binary Matrix"]
-      },
-      {
-        id: "may13",
-        label: "Wed",
-        date: "Wed May 13",
-        title: "Binary Search Patterns",
-        time: "60-90 min",
-        focus: "Use left <= right, preserve an answer, and explain search-on-answer clearly.",
-        tasks: ["34. Find First and Last Position of Element", "875. Koko Eating Bananas"]
-      },
-      {
-        id: "may14",
-        label: "Thu",
-        date: "Thu May 14",
-        title: "Sliding Window",
-        time: "60-90 min",
-        focus: "Expand right, shrink left only when invalid, and maintain counts cleanly.",
-        tasks: ["3. Longest Substring Without Repeating Characters", "424. Longest Repeating Character Replacement"]
-      },
-      {
-        id: "may15",
-        label: "Fri",
-        date: "Fri May 15",
-        title: "Heap / Priority Queue",
-        time: "60-90 min",
-        focus: "Choose min heap vs max heap, use Python heapq, and state time complexity.",
-        tasks: ["215. Kth Largest Element in an Array", "973. K Closest Points to Origin"]
-      },
-      {
-        id: "may16",
-        label: "Sat",
-        date: "Sat May 16",
-        title: "Longer Practice Block",
-        time: "2-3 hr",
-        focus: "Choose BFS vs DFS, model graphs, and refresh topological sort basics.",
-        tasks: ["200. Number of Islands", "542. 01 Matrix", "207. Course Schedule"]
-      }
-    ]
-  },
-  {
-    id: "sharpen",
-    title: "Final Sharpening",
-    date: "May 17-22",
-    summary: "Timed mocks, graph review, weakness cleanup, and light interview-day prep.",
-    focus: ["Timed mock", "Dijkstra", "Mixed medium", "Weakness redo", "Light review"],
-    days: [
-      {
-        id: "may17",
-        label: "Sun",
-        date: "Sun May 17",
-        title: "Mock Interview Day",
-        time: "45 min + review",
-        focus: "Pick one unseen-style problem, write down where you got stuck, then rewrite cleanly.",
-        tasks: ["286. Walls and Gates", "417. Pacific Atlantic Water Flow", "787. Cheapest Flights Within K Stops"]
-      },
-      {
-        id: "may18",
-        label: "Mon",
-        date: "Mon May 18",
-        title: "Dijkstra / Weighted Graphs",
-        time: "60-90 min",
-        focus: "BFS works for equal costs; Dijkstra handles non-negative weighted edges.",
-        tasks: ["743. Network Delay Time", "Review: why this differs from BFS"]
-      },
-      {
-        id: "may19",
-        label: "Tue",
-        date: "Tue May 19",
-        title: "Mixed Medium Practice",
-        time: "45 min timed",
-        focus: "Do not overthink. Get a working first pass and narrate tradeoffs before coding.",
-        tasks: ["199. Binary Tree Right Side View", "721. Accounts Merge", "1162. As Far from Land as Possible"]
-      },
-      {
-        id: "may20",
-        label: "Wed",
-        date: "Wed May 20",
-        title: "Weakness Cleanup",
-        time: "60-90 min",
-        focus: "No new patterns. Redo the two problems that slowed you down most.",
-        tasks: ["1091. Shortest Path in Binary Matrix", "207. Course Schedule", "743. Network Delay Time", "424. Longest Repeating Character Replacement"]
-      },
-      {
-        id: "may21",
-        label: "Thu",
-        date: "Thu May 21",
-        title: "Light Day",
-        time: "45-60 min",
-        focus: "Re-read BFS, binary search, heap/Dijkstra templates. Confidence, not exhaustion.",
-        tasks: ["733. Flood Fill", "704. Binary Search"]
-      },
-      {
-        id: "may22",
-        label: "Fri",
-        date: "Fri May 22",
-        title: "Interview Day",
-        time: "25 min warmup",
-        focus: "Clarify I/O, state brute force, code the clean approach, test, and give complexity.",
-        tasks: ["10 min BFS template", "10 min binary search template", "5 min complexity phrases"]
-      }
-    ]
-  },
-  {
-    id: "mle",
-    title: "MLE / Research Engineer",
-    date: "May 23-31",
-    summary: "Shift into ML fundamentals, retrieval, ranking, and system design.",
-    focus: ["Embeddings", "Retrieval", "Ranking", "Evaluation", "Training/serving skew"],
-    days: [
-      {
-        id: "may23",
-        label: "May 23",
-        date: "Weekend May 23-24",
-        title: "Light Reset + Mixed Prep",
-        time: "Flexible",
-        focus: "One graph problem, one DP problem, and one ML design question.",
-        tasks: ["1 graph problem", "1 DP problem", "1 system/design-style ML question"]
-      },
-      {
-        id: "may25",
-        label: "Mon",
-        date: "Mon May 25",
-        title: "ML Metrics",
-        time: "60-90 min",
-        focus: "Precision, recall, ROC-AUC, PR-AUC, and when each metric lies.",
-        tasks: ["Precision / recall review", "ROC-AUC vs PR-AUC", "Metric choice examples"]
-      },
-      {
-        id: "may26",
-        label: "Tue",
-        date: "Tue May 26",
-        title: "Embeddings + ANN",
-        time: "60-90 min",
-        focus: "Embedding quality, nearest neighbor search, indexing, and recall/latency tradeoffs.",
-        tasks: ["Embedding basics", "Nearest neighbor search", "ANN tradeoffs"]
-      },
-      {
-        id: "may27",
-        label: "Wed",
-        date: "Wed May 27",
-        title: "Ranking / Recommendations",
-        time: "60-90 min",
-        focus: "Candidate generation, ranking models, online metrics, and feedback loops.",
-        tasks: ["Ranking pipeline", "Recommendation metrics", "Cold start notes"]
-      },
-      {
-        id: "may28",
-        label: "Thu",
-        date: "Thu May 28",
-        title: "Model Debugging",
-        time: "60-90 min",
-        focus: "Overfitting, leakage, drift, and training/serving skew.",
-        tasks: ["Leakage checklist", "Drift examples", "Debugging playbook"]
-      },
-      {
-        id: "may29",
-        label: "Fri",
-        date: "Fri May 29",
-        title: "ML System Design",
-        time: "60-90 min",
-        focus: "Feature stores, batch vs online inference, monitoring, and rollouts.",
-        tasks: ["Feature store basics", "Batch vs online inference", "Monitoring plan"]
-      },
-      {
-        id: "may30",
-        label: "May 30",
-        date: "Weekend May 30-31",
-        title: "Full ML Design",
-        time: "2-3 hr",
-        focus: "Problem, data, labels, model, metrics, offline/online eval, failures, and scaling.",
-        tasks: ["Design visual search for products", "Design perception model evaluation pipeline", "Design embedding-based retrieval", "Design fraud/spam classifier"]
-      }
-    ]
-  }
-];
-
-const priorityProblems = [
-  "994. Rotting Oranges",
-  "1091. Shortest Path in Binary Matrix",
-  "34. Find First and Last Position of Element",
-  "875. Koko Eating Bananas",
-  "207. Course Schedule",
-  "743. Network Delay Time",
-  "424. Longest Repeating Character Replacement",
-  "973. K Closest Points to Origin",
-  "200. Number of Islands",
-  "787. Cheapest Flights Within K Stops"
-];
 
 const strategy = [
   { start: 0, end: 3, title: "Clarify", detail: "Inputs, outputs, constraints, edge cases" },
@@ -224,6 +20,35 @@ const codingSteps = [
 ];
 
 const visualModels = {
+  hashMap: {
+    pattern: "Hash map / frequency table",
+    title: "Remember What You Have Seen",
+    summary: "Trade space for speed by storing counts, indices, or complements as you scan once.",
+    steps: ["Define the lookup key before the loop.", "Update or query the map at the right moment.", "Keep the stored value small: count, index, or grouped list."],
+    diagram: `
+      <svg viewBox="0 0 360 220" role="img" aria-label="Hash map lookup diagram">
+        <rect class="svg-bg" x="0" y="0" width="360" height="220" rx="12"></rect>
+        <g transform="translate(28 48)">
+          <rect class="box keep" x="0" y="0" width="54" height="42"></rect>
+          <rect class="box hot" x="64" y="0" width="54" height="42"></rect>
+          <rect class="box muted" x="128" y="0" width="54" height="42"></rect>
+          <rect class="box muted" x="192" y="0" width="54" height="42"></rect>
+          <text class="box-text" x="20" y="27">2</text>
+          <text class="box-text" x="84" y="27">7</text>
+          <text class="box-text" x="144" y="27">11</text>
+          <text class="box-text" x="208" y="27">15</text>
+          <text class="label small" x="0" y="64">scan left to right</text>
+        </g>
+        <path class="arrow" d="M135 116 h72"></path>
+        <g transform="translate(218 74)">
+          <rect class="box keep" x="0" y="0" width="104" height="30"></rect>
+          <rect class="box hot" x="0" y="38" width="104" height="30"></rect>
+          <text class="label small" x="10" y="20">2 -> index 0</text>
+          <text class="label small" x="10" y="58">need 2 found</text>
+        </g>
+        <text class="label" x="28" y="160">lookup complement / count / bucket</text>
+      </svg>`
+  },
   bfsGrid: {
     pattern: "BFS on grids",
     title: "Wavefront Expansion",
@@ -581,6 +406,7 @@ const problemBriefs = {
 };
 
 function frameSvg(key, step) {
+  if (key === "hashMap") return hashMapFrame(step);
   if (key === "binarySearch") return binarySearchFrame(step);
   if (key === "slidingWindow") return slidingWindowFrame(step);
   if (key === "heap") return heapFrame(step);
@@ -593,6 +419,12 @@ function frameSvg(key, step) {
 }
 
 const animationCopy = {
+  hashMap: [
+    ["Choose key", "Decide whether the map stores a complement, frequency, index, or grouped signature."],
+    ["Scan", "Read one item at a time and query the map before or after inserting based on the problem."],
+    ["Match", "When the needed key exists, use the stored value to build the answer."],
+    ["Finish", "Return the accumulated groups, count, or best value after one pass."]
+  ],
   bfsGrid: [
     ["Initialize", "Put all starting cells into the queue and mark them visited before the loop starts."],
     ["Layer 1", "Pop the first layer and enqueue valid neighbors. These cells become distance or minute 1."],
@@ -649,6 +481,269 @@ const animationCopy = {
   ]
 };
 
+const problemVisualConfigs = {
+  "1. Two Sum": {
+    key: "hashMap",
+    pattern: "Complement hash map",
+    title: "Look For the Missing Addend",
+    summary: "For each number, compute the complement needed to hit the target and check whether that complement was seen earlier.",
+    steps: ["Compute need = target - nums[i].", "Check the seen map before inserting the current value.", "Return the stored index plus the current index when the need exists."],
+    frames: [
+      ["Need complement", "At 2 with target 9, the missing value is 7.", ["2", "7", "11", "15"], ["target=9", "need=7", "seen={}"]],
+      ["Store index", "No 7 yet, so store value 2 at index 0.", ["2", "7", "11", "15"], ["2 -> 0", "target=9"]],
+      ["Match", "At 7, need is 2 and the map already has index 0.", ["2", "7", "11", "15"], ["need=2", "seen[2]=0", "answer=[0,1]"]],
+      ["Return indices", "Return indices, not values.", ["idx 0", "idx 1"], ["nums[0]=2", "nums[1]=7", "2+7=9"]]
+    ]
+  },
+  "49. Group Anagrams": {
+    key: "hashMap",
+    pattern: "Signature buckets",
+    title: "Group By Canonical Signature",
+    summary: "Turn each word into a stable signature, then use that signature as the bucket key for all of its anagrams.",
+    steps: ["Choose a signature: sorted word or 26-count tuple.", "Append each string to map[signature].", "Return the bucket values; group order usually does not matter."],
+    frames: [
+      ["Build signature", "eat, tea, and ate all normalize to aet.", ["eat", "tea", "tan", "ate"], ["eat -> aet", "tea -> aet"]],
+      ["Bucket words", "Every equal signature lands in the same array.", ["aet", "ant", "abt"], ["aet: eat, tea", "ant: tan"]],
+      ["Add another", "ate joins the existing aet bucket.", ["ate", "aet"], ["aet: eat, tea, ate"]],
+      ["Return groups", "The result is the list of grouped bucket values.", ["[eat,tea,ate]", "[tan,nat]", "[bat]"], ["order flexible"]]
+    ]
+  },
+  "217. Contains Duplicate": {
+    key: "hashMap",
+    pattern: "Seen set",
+    title: "Stop On the First Repeat",
+    summary: "Scan once and keep a set of values already observed; a second sighting proves a duplicate exists.",
+    steps: ["Initialize an empty set.", "For each value, check membership first.", "Return true immediately on repeat; otherwise insert and continue."],
+    frames: [
+      ["Start set", "The set is empty before reading nums.", ["1", "2", "3", "1"], ["seen={}"]],
+      ["Insert uniques", "1, 2, and 3 are inserted once.", ["1", "2", "3"], ["seen={1,2,3}"]],
+      ["Repeat found", "The next 1 is already in the set.", ["1", "2", "3", "1"], ["1 in seen", "return true"]],
+      ["No repeat path", "If the scan finishes without a hit, return false.", ["1", "2", "3", "4"], ["all unique"]]
+    ]
+  },
+  "242. Valid Anagram": {
+    key: "hashMap",
+    pattern: "Frequency balance",
+    title: "Cancel Character Counts",
+    summary: "Two strings are anagrams when every character count balances to zero.",
+    steps: ["Reject immediately if lengths differ.", "Increment counts for s and decrement for t.", "Valid when all counts are zero."],
+    frames: [
+      ["Compare lengths", "Different lengths cannot be anagrams.", ["s", "t"], ["len(s)==len(t)"]],
+      ["Count s", "Add every character from the first string.", ["a", "n", "a"], ["a:+2", "n:+1"]],
+      ["Subtract t", "Subtract every character from the second string.", ["n", "a", "g"], ["n:0", "a:+1", "g:-1"]],
+      ["Check zeroes", "All zero means valid; any nonzero means false.", ["a", "n", "g"], ["all counts == 0?"]]
+    ]
+  },
+  "238. Product of Array Except Self": {
+    key: "hashMap",
+    pattern: "Prefix and suffix products",
+    title: "Multiply Everything Except This Slot",
+    summary: "For each index, combine the product to its left with the product to its right without using division.",
+    steps: ["First pass writes prefix products into the output.", "Second pass walks from the right with a suffix product.", "Multiply output[i] by the current suffix before updating suffix."],
+    frames: [
+      ["Prefix pass", "output[i] starts as product of values to the left.", ["1", "2", "3", "4"], ["prefix: 1,1,2,6"]],
+      ["Suffix pass", "A right-running product supplies values to the right.", ["1", "2", "3", "4"], ["suffix starts 1"]],
+      ["Combine", "At each index: answer = left product * right product.", ["24", "12", "8", "6"], ["no division"]],
+      ["Zero-safe", "The two-pass method naturally handles one or more zeroes.", ["-1", "1", "0", "-3", "3"], ["answer: 0,0,9,0,0"]]
+    ]
+  },
+  "347. Top K Frequent Elements": {
+    key: "heap",
+    pattern: "Frequency table plus top-k selection",
+    title: "Count First, Then Keep the Best K",
+    summary: "Count each value, then select the k values with highest counts using a heap, buckets, or sorting.",
+    steps: ["Build value -> count.", "Choose top-k mechanism: heap, bucket array, or sort.", "Return values, not counts; order usually does not matter."],
+    frames: [
+      ["Count values", "For [1,1,1,2,2,3], counts are 1->3, 2->2, 3->1.", ["1", "1", "1", "2", "2", "3"], ["1:3", "2:2", "3:1"]],
+      ["Rank by count", "The priority is frequency, not numeric value.", ["1:3", "2:2", "3:1"], ["k=2"]],
+      ["Keep top k", "Keep the two highest-frequency values.", ["1", "2"], ["answer set"]],
+      ["Return values", "Return [1,2] in any accepted order.", ["[1,2]"], ["order flexible"]]
+    ]
+  },
+  "128. Longest Consecutive Sequence": {
+    key: "hashMap",
+    pattern: "Set starts",
+    title: "Only Start at Sequence Heads",
+    summary: "Put values into a set, then count forward only from numbers that have no predecessor.",
+    steps: ["Build a set for O(1) membership.", "A value starts a sequence only if value - 1 is absent.", "Walk upward and update the best length."],
+    frames: [
+      ["Make set", "Membership checks need to be constant time.", ["100", "4", "200", "1", "3", "2"], ["set={1,2,3,4,100,200}"]],
+      ["Find starts", "1 is a start because 0 is absent; 2 is not because 1 exists.", ["1", "2", "3", "4"], ["start=1"]],
+      ["Walk forward", "Count 1,2,3,4 as one consecutive run.", ["1", "2", "3", "4"], ["length=4"]],
+      ["Best length", "Compare every run length and return the maximum.", ["4", "100", "200"], ["best=4"]]
+    ]
+  },
+  "36. Valid Sudoku": {
+    key: "hashMap",
+    pattern: "Row, column, and box sets",
+    title: "Track Three Constraints Per Cell",
+    summary: "Each filled digit must be unique in its row, column, and 3x3 box.",
+    steps: ["Skip dots.", "For each digit, build row, column, and box keys.", "If any key was already seen, the board is invalid."],
+    frames: [
+      ["Read filled cells", "Dots do not matter; only digits create constraints.", ["5", "3", ".", "7"], ["row 0"]],
+      ["Row and column", "Digit 5 claims row 0 and column 0.", ["r0:5", "c0:5"], ["no duplicate"]],
+      ["Box key", "The 3x3 box is identified by row//3 and col//3.", ["box 0,0"], ["5 claimed"]],
+      ["Duplicate check", "A repeated digit in any row, column, or box returns false.", ["r0:5", "c0:5", "b00:5"], ["all unique?"]]
+    ]
+  },
+  "560. Subarray Sum Equals K": {
+    key: "hashMap",
+    pattern: "Prefix sum counts",
+    title: "Count Prior Prefixes That Complete K",
+    summary: "At each index, the number of subarrays ending here equals how many earlier prefix sums equal current_sum - k.",
+    steps: ["Start counts with prefix 0 seen once.", "Maintain running prefix sum.", "Add counts[prefix - k] before recording the current prefix."],
+    frames: [
+      ["Seed prefix 0", "An empty prefix lets subarrays starting at index 0 count correctly.", ["1", "1", "1"], ["counts={0:1}", "k=2"]],
+      ["Running sum", "After reading values, current prefix tells total sum so far.", ["1", "1"], ["prefix=2"]],
+      ["Lookup prefix-k", "prefix-k is the earlier sum needed to make a k-sum subarray.", ["prefix=2", "prefix-k=0"], ["counts[0]=1"]],
+      ["Accumulate answer", "With zeros and negatives, prefix counts can add multiple matches.", ["1", "-1", "0"], ["answer += counts[prefix-k]"]]
+    ]
+  },
+  "152. Maximum Product Subarray": {
+    key: "hashMap",
+    pattern: "Running max and min products",
+    title: "Track Both Extremes",
+    summary: "A negative number can turn the smallest product into the largest product, so carry both max-ending-here and min-ending-here.",
+    steps: ["At each number, consider x, x * current_max, and x * current_min.", "Update both max and min for subarrays ending here.", "Track the global best max product."],
+    frames: [
+      ["Initialize", "The first value seeds max, min, and best.", ["2", "3", "-2", "4"], ["max=min=best=2"]],
+      ["Positive extends", "3 extends the positive product to 6.", ["2", "3"], ["max=6", "best=6"]],
+      ["Negative flips", "-2 can swap the role of max and min.", ["6", "-2"], ["min=-12"]],
+      ["Keep global best", "Even if the current max drops, best remains 6 unless beaten later.", ["2", "3", "-2", "4"], ["best=6"]]
+    ]
+  },
+  "118. Pascal's Triangle": {
+    key: "hashMap",
+    pattern: "Row-by-row construction",
+    title: "Build Each Row From the Previous Row",
+    summary: "Every interior value is the sum of the two values above it; row edges are always 1.",
+    steps: ["Start with [1].", "For each next row, write 1 at both edges.", "Fill interior cells from prev[j-1] + prev[j]."],
+    frames: [
+      ["Seed", "The first row is [1].", ["1"], ["row 0"]],
+      ["Edges", "Every new row starts and ends with 1.", ["1", "_", "1"], ["row 2"]],
+      ["Interior sum", "The middle value comes from the two cells above.", ["1", "2", "1"], ["1+1=2"]],
+      ["Repeat", "Append rows until numRows is reached.", ["1", "3", "3", "1"], ["next row"]]
+    ]
+  },
+  "169. Majority Element": {
+    key: "hashMap",
+    pattern: "Boyer-Moore vote",
+    title: "Cancel Different Values",
+    summary: "Because the majority appears more than half the time, pairing it against different values cannot fully cancel it.",
+    steps: ["Keep a candidate and count.", "If count is 0, choose the current number as candidate.", "Increment on same value and decrement on different value."],
+    frames: [
+      ["Choose candidate", "Start with the first number as candidate.", ["2", "2", "1", "1", "1", "2", "2"], ["cand=2", "count=1"]],
+      ["Same value", "Same as candidate increments count.", ["2", "2"], ["count=2"]],
+      ["Different value", "Different values cancel one vote.", ["2", "1"], ["count--"]],
+      ["Survivor", "The remaining candidate is the majority.", ["2"], ["return candidate"]]
+    ]
+  },
+  "229. Majority Element II": {
+    key: "hashMap",
+    pattern: "Two-candidate voting",
+    title: "At Most Two Values Can Exceed n/3",
+    summary: "Track two candidates because no more than two numbers can appear more than n/3 times.",
+    steps: ["Maintain candidate1/count1 and candidate2/count2.", "Match candidates first, then fill empty slots.", "When a third distinct value appears, decrement both counts and verify at the end."],
+    frames: [
+      ["Two slots", "There can be only two majority-over-n/3 candidates.", ["cand1", "cand2"], ["n/3 rule"]],
+      ["Fill slots", "New values claim empty candidate slots.", ["3", "2", "3"], ["cand1=3", "cand2=2"]],
+      ["Cancel third", "A third value decrements both counts.", ["3", "2", "1"], ["count1--", "count2--"]],
+      ["Verify", "Second pass counts candidates before returning.", ["cand1", "cand2"], ["> n/3?"]]
+    ]
+  },
+  "73. Set Matrix Zeroes": {
+    key: "bfsGrid",
+    pattern: "Matrix marker rows and columns",
+    title: "Mark First, Then Zero",
+    summary: "A zero cell forces its entire row and column to zero, but marker state must not corrupt the scan.",
+    steps: ["Record which rows and columns contain zero.", "Use first row/column as markers for O(1) space when optimizing.", "Apply zeroes in a second pass."],
+    frames: [
+      ["Find zero", "A zero at (r,c) marks row r and column c.", ["1", "0", "3"], ["row r", "col c"]],
+      ["Mark", "Use marker arrays or first row/column.", ["r2", "c1"], ["do not zero yet"]],
+      ["Apply rows", "Every marked row becomes zero.", ["0", "0", "0"], ["row marked"]],
+      ["Apply columns", "Every marked column becomes zero.", ["col c"], ["final matrix"]]
+    ]
+  },
+  "54. Spiral Matrix": {
+    key: "bfsGrid",
+    pattern: "Shrinking matrix boundaries",
+    title: "Walk the Outer Ring, Then Shrink",
+    summary: "Maintain top, bottom, left, and right boundaries and traverse one ring at a time in clockwise order.",
+    steps: ["Traverse top row left to right.", "Traverse right column, bottom row, and left column if still valid.", "Move all four boundaries inward and repeat."],
+    frames: [
+      ["Top edge", "Read the current top row from left to right.", ["top", "right", "bottom", "left"], ["top++ after"]],
+      ["Right edge", "Read the current right column top to bottom.", ["right col"], ["right-- after"]],
+      ["Bottom and left", "Read bottom and left only when boundaries still cross valid cells.", ["bottom", "left"], ["guard duplicates"]],
+      ["Shrink ring", "Move boundaries inward for the next ring.", ["top+1", "bottom-1", "left+1", "right-1"], ["repeat"]]
+    ]
+  },
+  "48. Rotate Image": {
+    key: "bfsGrid",
+    pattern: "Transpose then reverse",
+    title: "Rotate In Place by Swapping Geometry",
+    summary: "A 90-degree clockwise rotation can be done by transposing the matrix and then reversing each row.",
+    steps: ["Swap matrix[i][j] with matrix[j][i] across the diagonal.", "Reverse every row.", "Avoid allocating a second matrix for the in-place version."],
+    frames: [
+      ["Original", "Think in terms of coordinates moving to new positions.", ["(r,c)", "->", "(c,n-1-r)"], ["90 deg"]],
+      ["Transpose", "Swap across the main diagonal.", ["matrix[i][j]", "matrix[j][i]"], ["diagonal"]],
+      ["Reverse rows", "Reverse each row after transpose.", ["row", "reversed"], ["clockwise"]],
+      ["In place", "All swaps happen inside the original matrix.", ["O(1) extra"], ["done"]]
+    ]
+  },
+  "380. Insert Delete GetRandom O(1)": {
+    key: "hashMap",
+    pattern: "Array plus index map",
+    title: "Use an Array for Random and a Map for Deletes",
+    summary: "The list gives O(1) random access; the map gives each value's index so delete can swap with the last element.",
+    steps: ["Insert appends to the list and stores value -> index.", "Remove swaps the target with the last element, updates the moved index, then pops.", "getRandom picks a random list index."],
+    frames: [
+      ["Insert", "Append value and store its index.", ["list: [4,7]", "map: 4->0"], ["O(1)"]],
+      ["Find delete", "Map locates the value to remove.", ["remove 4", "idx=0"], ["swap target"]],
+      ["Swap with last", "Move last value into removed slot and update its map entry.", ["7 -> idx 0"], ["pop last"]],
+      ["Random", "Choose a random index from the compact list.", ["rand idx"], ["return list[i]"]]
+    ]
+  },
+  "41. First Missing Positive": {
+    key: "hashMap",
+    pattern: "Cyclic placement",
+    title: "Put Each Positive in Its Home Index",
+    summary: "For n numbers, the first missing positive must be in 1..n+1, so place value x at index x-1 when possible.",
+    steps: ["Ignore values outside 1..n.", "While nums[i] belongs elsewhere, swap it into nums[x-1].", "First index where nums[i] != i+1 reveals the answer."],
+    frames: [
+      ["Home index", "Value x belongs at index x-1.", ["3", "4", "-1", "1"], ["3 -> idx 2"]],
+      ["Swap into place", "Keep swapping until current value is invalid or already home.", ["1", "-1", "3", "4"], ["while loop"]],
+      ["Scan", "After placement, scan from left.", ["1", "-1", "3", "4"], ["idx 1 missing 2"]],
+      ["Return", "If all 1..n are present, answer is n+1.", ["1", "2", "3"], ["return 4"]]
+    ]
+  },
+  "523. Continuous Subarray Sum": {
+    key: "hashMap",
+    pattern: "Prefix remainder map",
+    title: "Same Remainder Means Divisible Window",
+    summary: "If two prefix sums have the same remainder modulo k, the subarray between them sums to a multiple of k.",
+    steps: ["Store earliest index for each prefix_sum % k.", "When the same remainder appears again, check length at least 2.", "Seed remainder 0 at index -1."],
+    frames: [
+      ["Seed remainder", "Remainder 0 at index -1 handles prefixes divisible by k.", ["rem 0 -> -1"], ["k=6"]],
+      ["Track remainder", "Compute running_sum % k at each index.", ["23", "2", "4"], ["sum=29", "rem=5"]],
+      ["Match remainder", "A repeated remainder means the middle subarray is divisible by k.", ["rem 5"], ["length >= 2?"]],
+      ["Return true", "Return once a repeated remainder has enough distance.", ["2", "4"], ["sum=6"]]
+    ]
+  },
+  "271. Encode and Decode Strings": {
+    key: "hashMap",
+    pattern: "Length-prefixed encoding",
+    title: "Store Boundaries Explicitly",
+    summary: "Use each string's length plus a delimiter so arbitrary characters inside the string cannot break decoding.",
+    steps: ["Encode each string as length + delimiter + content.", "During decode, parse digits until delimiter.", "Read exactly length characters, then continue."],
+    frames: [
+      ["Encode length", "The length tells decode where the string ends.", ["lint", "code"], ["4#lint"]],
+      ["Delimiter", "The delimiter separates length metadata from content.", ["4", "#", "lint"], ["safe boundary"]],
+      ["Decode exact", "Read exactly length characters after the delimiter.", ["4#lint"], ["take 4 chars"]],
+      ["Continue", "Move pointer to the next encoded segment.", ["4#lint4#code"], ["next segment"]]
+    ]
+  }
+};
+
 function getAnimation(key) {
   const frames = animationCopy[key] || animationCopy.bfsGrid;
   return frames.map(([title, note], index) => ({
@@ -656,6 +751,47 @@ function getAnimation(key) {
     note,
     diagram: frameSvg(key, index)
   }));
+}
+
+function getVisualFrames(visual) {
+  if (visual.frames?.length) {
+    return visual.frames.map(([title, note, cells, facts], index) => ({
+      title,
+      note,
+      diagram: statementFrameSvg(visual, index, cells, facts)
+    }));
+  }
+  return getAnimation(visual.key);
+}
+
+function svgShortText(value, max = 18) {
+  const text = String(value || "");
+  return text.length > max ? `${text.slice(0, Math.max(max - 1, 1))}…` : text;
+}
+
+function statementFrameSvg(visual, index, cells = [], facts = []) {
+  const safeCells = cells.length ? cells : [visual.pattern, visual.title];
+  const safeFacts = facts.length ? facts : visual.steps.slice(0, 3);
+  const cellWidth = Math.min(72, Math.max(46, Math.floor(220 / Math.max(safeCells.length, 1))));
+  const cellMarkup = safeCells.slice(0, 6).map((label, cellIndex) => {
+    const cls = cellIndex === Math.min(index, safeCells.length - 1) ? "active-step" : cellIndex < index ? "seen-step" : "pending-step";
+    const x = cellIndex * (cellWidth + 6);
+    return `<rect class="box ${cls}" x="${x}" y="0" width="${cellWidth}" height="42" rx="7"></rect><text class="label small" x="${x + cellWidth / 2}" y="26" text-anchor="middle">${escapeHtml(svgShortText(label, Math.max(5, Math.floor(cellWidth / 6))))}</text>`;
+  }).join("");
+  const factMarkup = safeFacts.slice(0, 4).map((fact, factIndex) => {
+    const cls = factIndex <= index ? "keep" : "muted";
+    return `<rect class="box ${cls}" x="0" y="${factIndex * 34}" width="122" height="28" rx="6"></rect><text class="label small" x="10" y="${factIndex * 34 + 19}">${escapeHtml(svgShortText(fact, 15))}</text>`;
+  }).join("");
+  const title = svgShortText(visual.title, 28);
+  const pattern = svgShortText(visual.pattern, 34);
+  return `<svg viewBox="0 0 360 220" role="img" aria-label="${escapeHtml(visual.title)} visual explanation">
+    <rect class="svg-bg" x="0" y="0" width="360" height="220" rx="12"></rect>
+    <text class="label" x="24" y="34">${escapeHtml(title)}</text>
+    <g transform="translate(24 76)">${cellMarkup}</g>
+    <path class="arrow" d="M160 140 h34"></path>
+    <g transform="translate(210 58)">${factMarkup}</g>
+    <text class="label small" x="24" y="174">${escapeHtml(pattern)}</text>
+  </svg>`;
 }
 
 function svgCell(x, y, label, className) {
@@ -677,6 +813,30 @@ function bfsGridFrame(step) {
     <text class="label" x="236" y="58">queue layer ${step}</text>
     <path class="arrow" d="M236 78 h62"></path>
     <text class="label small" x="236" y="112">neighbors become next layer</text>
+  </svg>`;
+}
+
+function hashMapFrame(step) {
+  const active = Math.min(step, 3);
+  const values = ["2", "7", "11", "15"].map((value, index) => {
+    const cls = index === active ? "active-step" : index < active ? "seen-step" : "pending-step";
+    return `<rect class="box ${cls}" x="${index * 58}" y="0" width="48" height="40"></rect><text class="box-text" x="${index * 58 + 17}" y="26">${value}</text>`;
+  }).join("");
+  const rows = [
+    ["2", "0"],
+    ["7", "1"],
+    ["key", "value"]
+  ].map(([left, right], index) => {
+    const cls = index < active ? "keep" : index === active ? "hot" : "muted";
+    return `<rect class="box ${cls}" x="0" y="${index * 34}" width="106" height="28"></rect><text class="label small" x="10" y="${index * 34 + 19}">${left} -> ${right}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 360 220" role="img" aria-label="Iterative hash map animation">
+    <rect class="svg-bg" x="0" y="0" width="360" height="220" rx="12"></rect>
+    <g transform="translate(28 52)">${values}</g>
+    <path class="arrow" d="M150 118 h48"></path>
+    <g transform="translate(214 58)">${rows}</g>
+    <text class="label" x="28" y="34">scan once, store useful facts</text>
+    <text class="label small" x="28" y="160">query before insert when matching a complement</text>
   </svg>`;
 }
 
@@ -793,6 +953,201 @@ function mlSystemFrame(step) {
 }
 
 const problemHarnesses = {
+  "1. Two Sum": {
+    fn: "twoSum",
+    stub: `from typing import List\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        # Return indices of the two numbers that add up to target.\n        pass\n`,
+    tests: [
+      { args: [[2,7,11,15], 9], expected: [0,1], unordered: true },
+      { args: [[3,2,4], 6], expected: [1,2], unordered: true },
+      { args: [[3,3], 6], expected: [0,1], unordered: true }
+    ]
+  },
+  "49. Group Anagrams": {
+    fn: "groupAnagrams",
+    stub: `from typing import List\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        # Return groups of strings that are anagrams of each other.\n        pass\n`,
+    tests: [
+      { args: [["eat","tea","tan","ate","nat","bat"]], expected: [["bat"],["nat","tan"],["ate","eat","tea"]], unordered: true },
+      { args: [[""]], expected: [[""]], unordered: true },
+      { args: [["a"]], expected: [["a"]], unordered: true }
+    ]
+  },
+  "217. Contains Duplicate": {
+    fn: "containsDuplicate",
+    stub: `from typing import List\n\nclass Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        # Return True if any value appears at least twice.\n        pass\n`,
+    tests: [
+      { args: [[1,2,3,1]], expected: true },
+      { args: [[1,2,3,4]], expected: false },
+      { args: [[1,1,1,3,3,4,3,2,4,2]], expected: true }
+    ]
+  },
+  "242. Valid Anagram": {
+    fn: "isAnagram",
+    stub: `class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        # Return True if t is an anagram of s.\n        pass\n`,
+    tests: [
+      { args: ["anagram", "nagaram"], expected: true },
+      { args: ["rat", "car"], expected: false },
+      { args: ["aacc", "ccac"], expected: false }
+    ]
+  },
+  "238. Product of Array Except Self": {
+    fn: "productExceptSelf",
+    stub: `from typing import List\n\nclass Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        # Return products except self without using division.\n        pass\n`,
+    tests: [
+      { args: [[1,2,3,4]], expected: [24,12,8,6] },
+      { args: [[-1,1,0,-3,3]], expected: [0,0,9,0,0] },
+      { args: [[0,0]], expected: [0,0] }
+    ]
+  },
+  "347. Top K Frequent Elements": {
+    fn: "topKFrequent",
+    stub: `from typing import List\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        # Return the k most frequent elements in any order.\n        pass\n`,
+    tests: [
+      { args: [[1,1,1,2,2,3], 2], expected: [1,2], unordered: true },
+      { args: [[1], 1], expected: [1], unordered: true },
+      { args: [[4,1,-1,2,-1,2,3], 2], expected: [-1,2], unordered: true }
+    ]
+  },
+  "128. Longest Consecutive Sequence": {
+    fn: "longestConsecutive",
+    stub: `from typing import List\n\nclass Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        # Return length of the longest consecutive value sequence.\n        pass\n`,
+    tests: [
+      { args: [[100,4,200,1,3,2]], expected: 4 },
+      { args: [[0,3,7,2,5,8,4,6,0,1]], expected: 9 },
+      { args: [[]], expected: 0 }
+    ]
+  },
+  "36. Valid Sudoku": {
+    fn: "isValidSudoku",
+    stub: `from typing import List\n\nclass Solution:\n    def isValidSudoku(self, board: List[List[str]]) -> bool:\n        # Return True if rows, columns, and 3x3 boxes contain no duplicates.\n        pass\n`,
+    tests: [
+      { args: [[["5","3",".",".","7",".",".",".","."],["6",".",".","1","9","5",".",".","."],[".","9","8",".",".",".",".","6","."],["8",".",".",".","6",".",".",".","3"],["4",".",".","8",".","3",".",".","1"],["7",".",".",".","2",".",".",".","6"],[".","6",".",".",".",".","2","8","."],[".",".",".","4","1","9",".",".","5"],[".",".",".",".","8",".",".","7","9"]]], expected: true },
+      { args: [[["8","3",".",".","7",".",".",".","."],["6",".",".","1","9","5",".",".","."],[".","9","8",".",".",".",".","6","."],["8",".",".",".","6",".",".",".","3"],["4",".",".","8",".","3",".",".","1"],["7",".",".",".","2",".",".",".","6"],[".","6",".",".",".",".","2","8","."],[".",".",".","4","1","9",".",".","5"],[".",".",".",".","8",".",".","7","9"]]], expected: false }
+    ]
+  },
+  "560. Subarray Sum Equals K": {
+    fn: "subarraySum",
+    stub: `from typing import List\n\nclass Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        # Return the number of continuous subarrays whose sum equals k.\n        pass\n`,
+    tests: [
+      { args: [[1,1,1], 2], expected: 2 },
+      { args: [[1,2,3], 3], expected: 2 },
+      { args: [[1,-1,0], 0], expected: 3 },
+      { args: [[0,0,0,0,0], 0], expected: 15 }
+    ]
+  },
+  "152. Maximum Product Subarray": {
+    fn: "maxProduct",
+    stub: `from typing import List\n\nclass Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        # Return the maximum product of a contiguous non-empty subarray.\n        pass\n`,
+    tests: [
+      { args: [[2,3,-2,4]], expected: 6 },
+      { args: [[-2,0,-1]], expected: 0 },
+      { args: [[-2,3,-4]], expected: 24 },
+      { args: [[0,2]], expected: 2 }
+    ]
+  },
+  "118. Pascal's Triangle": {
+    fn: "generate",
+    stub: `from typing import List\n\nclass Solution:\n    def generate(self, numRows: int) -> List[List[int]]:\n        # Return the first numRows of Pascal's triangle.\n        pass\n`,
+    tests: [
+      { args: [1], expected: [[1]] },
+      { args: [5], expected: [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]] }
+    ]
+  },
+  "169. Majority Element": {
+    fn: "majorityElement",
+    stub: `from typing import List\n\nclass Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        # Return the element that appears more than floor(n / 2) times.\n        pass\n`,
+    tests: [
+      { args: [[3,2,3]], expected: 3 },
+      { args: [[2,2,1,1,1,2,2]], expected: 2 }
+    ]
+  },
+  "229. Majority Element II": {
+    fn: "majorityElement",
+    stub: `from typing import List\n\nclass Solution:\n    def majorityElement(self, nums: List[int]) -> List[int]:\n        # Return all elements that appear more than floor(n / 3) times.\n        pass\n`,
+    tests: [
+      { args: [[3,2,3]], expected: [3], unordered: true },
+      { args: [[1]], expected: [1], unordered: true },
+      { args: [[1,2]], expected: [1,2], unordered: true }
+    ]
+  },
+  "73. Set Matrix Zeroes": {
+    fn: "setZeroes",
+    stub: `from typing import List\n\nclass Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        # Modify matrix in-place so rows and columns containing a 0 become all 0.\n        pass\n`,
+    tests: [
+      { args: [[[1,1,1],[1,0,1],[1,1,1]]], expected: [[1,0,1],[0,0,0],[1,0,1]], mutatesArg: 0 },
+      { args: [[[0,1,2,0],[3,4,5,2],[1,3,1,5]]], expected: [[0,0,0,0],[0,4,5,0],[0,3,1,0]], mutatesArg: 0 }
+    ]
+  },
+  "54. Spiral Matrix": {
+    fn: "spiralOrder",
+    stub: `from typing import List\n\nclass Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        # Return all matrix values in clockwise spiral order.\n        pass\n`,
+    tests: [
+      { args: [[[1,2,3],[4,5,6],[7,8,9]]], expected: [1,2,3,6,9,8,7,4,5] },
+      { args: [[[1,2,3,4],[5,6,7,8],[9,10,11,12]]], expected: [1,2,3,4,8,12,11,10,9,5,6,7] }
+    ]
+  },
+  "48. Rotate Image": {
+    fn: "rotate",
+    stub: `from typing import List\n\nclass Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        # Rotate matrix 90 degrees clockwise in-place.\n        pass\n`,
+    tests: [
+      { args: [[[1,2,3],[4,5,6],[7,8,9]]], expected: [[7,4,1],[8,5,2],[9,6,3]], mutatesArg: 0 },
+      { args: [[[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]], expected: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]], mutatesArg: 0 }
+    ]
+  },
+  "380. Insert Delete GetRandom O(1)": {
+    className: "RandomizedSet",
+    stub: `import random\n\nclass RandomizedSet:\n    def __init__(self):\n        # Initialize your data structure here.\n        pass\n\n    def insert(self, val: int) -> bool:\n        pass\n\n    def remove(self, val: int) -> bool:\n        pass\n\n    def getRandom(self) -> int:\n        pass\n`,
+    tests: [
+      {
+        operations: ["RandomizedSet", "insert", "remove", "insert", "getRandom", "remove", "insert", "getRandom"],
+        args: [[], [1], [2], [2], [], [1], [2], []],
+        expected: [null, true, false, true, 2, true, false, 2]
+      }
+    ]
+  },
+  "41. First Missing Positive": {
+    fn: "firstMissingPositive",
+    stub: `from typing import List\n\nclass Solution:\n    def firstMissingPositive(self, nums: List[int]) -> int:\n        # Return the smallest missing positive integer.\n        pass\n`,
+    tests: [
+      { args: [[1,2,0]], expected: 3 },
+      { args: [[3,4,-1,1]], expected: 2 },
+      { args: [[7,8,9,11,12]], expected: 1 }
+    ]
+  },
+  "523. Continuous Subarray Sum": {
+    fn: "checkSubarraySum",
+    stub: `from typing import List\n\nclass Solution:\n    def checkSubarraySum(self, nums: List[int], k: int) -> bool:\n        # Return True if a length >= 2 subarray sum is a multiple of k.\n        pass\n`,
+    tests: [
+      { args: [[23,2,4,6,7], 6], expected: true },
+      { args: [[23,2,6,4,7], 6], expected: true },
+      { args: [[23,2,6,4,7], 13], expected: false }
+    ]
+  },
+  "271. Encode and Decode Strings": {
+    className: "Codec",
+    stub: `from typing import List\n\nclass Codec:\n    def encode(self, strs: List[str]) -> str:\n        # Encodes a list of strings to a single string.\n        pass\n\n    def decode(self, s: str) -> List[str]:\n        # Decodes a single string to a list of strings.\n        pass\n`,
+    tests: [
+      {
+        operations: ["Codec", "encode", "decode"],
+        args: [[], [["lint","code","love","you"]], ["__PREV__"]],
+        expected: [null, "__ANY__", ["lint","code","love","you"]]
+      },
+      {
+        operations: ["Codec", "encode", "decode"],
+        args: [[], [["","a#b","unicode"]], ["__PREV__"]],
+        expected: [null, "__ANY__", ["","a#b","unicode"]]
+      }
+    ]
+  },
+  "990. Satisfiability of Equality Equations": {
+    fn: "equationsPossible",
+    stub: `from typing import List\n\nclass Solution:\n    def equationsPossible(self, equations: List[str]) -> bool:\n        # Return True if all equality and inequality equations can be satisfied.\n        pass\n`,
+    tests: [
+      { args: [["a==b","b!=a"]], expected: false },
+      { args: [["b==a","a==b"]], expected: true },
+      { args: [["a==b","b==c","a==c"]], expected: true },
+      { args: [["a==b","b!=c","c==a"]], expected: false }
+    ]
+  },
   "994. Rotting Oranges": {
     fn: "orangesRotting",
     stub: `from typing import List\nfrom collections import deque\n\nclass Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        # Return the minutes until every fresh orange rots, or -1.\n        pass\n`,
@@ -923,21 +1278,691 @@ const problemHarnesses = {
   }
 };
 
-const defaultState = {
-  activePhase: 0,
-  activeDayByPhase: {},
-  selectedProblem: "",
-  selectedProblemId: "",
-  timerSeconds: 45 * 60,
-  progress: {},
-  stepProgress: {},
-  codeByProblem: {},
-  codeLanguage: "python",
-  visualStep: 0,
-  scratchpads: {},
-  notes: "",
-  customProblems: []
-};
+function leetcodeSlug(title) {
+  return String(title || "")
+    .replace(/^\d+\.\s*/, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function leetcodeUrl(title) {
+  const slug = leetcodeSlug(title);
+  return slug ? `https://leetcode.com/problems/${slug}/` : "";
+}
+
+function lc(title, difficulty, topic, focus = "") {
+  return {
+    title,
+    difficulty,
+    topic,
+    url: problemBriefs[title]?.url || leetcodeUrl(title),
+    focus: focus || `Practice the ${topic} pattern and explain complexity clearly.`,
+    frequency: null,
+    frequencyLabel: "Not sourced",
+    companies: [],
+    source: "Curated seed list; measured frequency and company tags not attached."
+  };
+}
+
+function buildStageOneHundredTemplate() {
+  const stageOneGroups = [
+    {
+      title: "Stage 1A: Arrays + Hashing",
+      focus: "Use maps, sets, prefix sums, and array invariants before nested loops.",
+      topic: "Arrays / Hashing",
+      problems: [
+        lc("1. Two Sum", "Easy", "Arrays / Hashing"),
+        lc("49. Group Anagrams", "Medium", "Arrays / Hashing"),
+        lc("217. Contains Duplicate", "Easy", "Arrays / Hashing"),
+        lc("242. Valid Anagram", "Easy", "Arrays / Hashing"),
+        lc("238. Product of Array Except Self", "Medium", "Arrays / Hashing"),
+        lc("347. Top K Frequent Elements", "Medium", "Arrays / Hashing"),
+        lc("128. Longest Consecutive Sequence", "Medium", "Arrays / Hashing"),
+        lc("36. Valid Sudoku", "Medium", "Arrays / Hashing"),
+        lc("560. Subarray Sum Equals K", "Medium", "Arrays / Hashing"),
+        lc("152. Maximum Product Subarray", "Medium", "Arrays / Hashing")
+      ]
+    },
+    {
+      title: "Stage 1B: Two Pointers + Intervals",
+      focus: "Sort when useful, maintain left/right meaning, and merge intervals against the current boundary.",
+      topic: "Two Pointers / Intervals",
+      problems: [
+        lc("125. Valid Palindrome", "Easy", "Two Pointers"),
+        lc("167. Two Sum II - Input Array Is Sorted", "Medium", "Two Pointers"),
+        lc("15. 3Sum", "Medium", "Two Pointers"),
+        lc("11. Container With Most Water", "Medium", "Two Pointers"),
+        lc("42. Trapping Rain Water", "Hard", "Two Pointers"),
+        lc("56. Merge Intervals", "Medium", "Intervals"),
+        lc("57. Insert Interval", "Medium", "Intervals"),
+        lc("435. Non-overlapping Intervals", "Medium", "Intervals"),
+        lc("986. Interval List Intersections", "Medium", "Intervals"),
+        lc("189. Rotate Array", "Medium", "Arrays")
+      ]
+    },
+    {
+      title: "Stage 1C: Sliding Window + Strings",
+      focus: "Grow, shrink, and record only when the window satisfies the invariant.",
+      topic: "Sliding Window / Strings",
+      problems: [
+        lc("3. Longest Substring Without Repeating Characters", "Medium", "Sliding Window"),
+        lc("424. Longest Repeating Character Replacement", "Medium", "Sliding Window"),
+        lc("76. Minimum Window Substring", "Hard", "Sliding Window"),
+        lc("567. Permutation in String", "Medium", "Sliding Window"),
+        lc("438. Find All Anagrams in a String", "Medium", "Sliding Window"),
+        lc("209. Minimum Size Subarray Sum", "Medium", "Sliding Window"),
+        lc("239. Sliding Window Maximum", "Hard", "Sliding Window"),
+        lc("5. Longest Palindromic Substring", "Medium", "Strings"),
+        lc("647. Palindromic Substrings", "Medium", "Strings"),
+        lc("394. Decode String", "Medium", "Strings")
+      ]
+    },
+    {
+      title: "Stage 1D: Stack + Binary Search",
+      focus: "Use stack state for nearest/paired relationships and binary search for ordered decisions.",
+      topic: "Stack / Binary Search",
+      problems: [
+        lc("20. Valid Parentheses", "Easy", "Stack"),
+        lc("155. Min Stack", "Medium", "Stack"),
+        lc("150. Evaluate Reverse Polish Notation", "Medium", "Stack"),
+        lc("22. Generate Parentheses", "Medium", "Stack"),
+        lc("739. Daily Temperatures", "Medium", "Stack"),
+        lc("853. Car Fleet", "Medium", "Stack"),
+        lc("84. Largest Rectangle in Histogram", "Hard", "Stack"),
+        lc("704. Binary Search", "Easy", "Binary Search"),
+        lc("34. Find First and Last Position of Element", "Medium", "Binary Search"),
+        lc("875. Koko Eating Bananas", "Medium", "Binary Search")
+      ]
+    },
+    {
+      title: "Stage 1E: Linked Lists",
+      focus: "Use dummy nodes, slow/fast pointers, and pointer rewiring without losing references.",
+      topic: "Linked List",
+      problems: [
+        lc("206. Reverse Linked List", "Easy", "Linked List"),
+        lc("21. Merge Two Sorted Lists", "Easy", "Linked List"),
+        lc("141. Linked List Cycle", "Easy", "Linked List"),
+        lc("143. Reorder List", "Medium", "Linked List"),
+        lc("19. Remove Nth Node From End of List", "Medium", "Linked List"),
+        lc("23. Merge k Sorted Lists", "Hard", "Linked List"),
+        lc("2. Add Two Numbers", "Medium", "Linked List"),
+        lc("138. Copy List with Random Pointer", "Medium", "Linked List"),
+        lc("25. Reverse Nodes in k-Group", "Hard", "Linked List"),
+        lc("146. LRU Cache", "Medium", "Linked List")
+      ]
+    },
+    {
+      title: "Stage 1F: Trees",
+      focus: "Name what each recursive call returns and when level-order traversal is simpler.",
+      topic: "Trees",
+      problems: [
+        lc("226. Invert Binary Tree", "Easy", "Trees"),
+        lc("104. Maximum Depth of Binary Tree", "Easy", "Trees"),
+        lc("543. Diameter of Binary Tree", "Easy", "Trees"),
+        lc("110. Balanced Binary Tree", "Easy", "Trees"),
+        lc("100. Same Tree", "Easy", "Trees"),
+        lc("572. Subtree of Another Tree", "Easy", "Trees"),
+        lc("235. Lowest Common Ancestor of a Binary Search Tree", "Medium", "Trees"),
+        lc("236. Lowest Common Ancestor of a Binary Tree", "Medium", "Trees"),
+        lc("102. Binary Tree Level Order Traversal", "Medium", "Trees"),
+        lc("199. Binary Tree Right Side View", "Medium", "Trees")
+      ]
+    },
+    {
+      title: "Stage 1G: Graphs + BFS",
+      focus: "Choose graph representation, start nodes, visited timing, and distance semantics.",
+      topic: "Graphs / BFS",
+      problems: [
+        lc("200. Number of Islands", "Medium", "Graphs / BFS"),
+        lc("695. Max Area of Island", "Medium", "Graphs / BFS"),
+        lc("133. Clone Graph", "Medium", "Graphs / BFS"),
+        lc("994. Rotting Oranges", "Medium", "Graphs / BFS"),
+        lc("1091. Shortest Path in Binary Matrix", "Medium", "Graphs / BFS"),
+        lc("542. 01 Matrix", "Medium", "Graphs / BFS"),
+        lc("207. Course Schedule", "Medium", "Graphs / BFS"),
+        lc("210. Course Schedule II", "Medium", "Graphs / BFS"),
+        lc("417. Pacific Atlantic Water Flow", "Medium", "Graphs / BFS"),
+        lc("127. Word Ladder", "Hard", "Graphs / BFS")
+      ]
+    },
+    {
+      title: "Stage 1H: Heap + Backtracking",
+      focus: "Pick the priority or search state, then prune repeated or invalid work.",
+      topic: "Heap / Backtracking",
+      problems: [
+        lc("215. Kth Largest Element in an Array", "Medium", "Heap"),
+        lc("973. K Closest Points to Origin", "Medium", "Heap"),
+        lc("621. Task Scheduler", "Medium", "Heap"),
+        lc("295. Find Median from Data Stream", "Hard", "Heap"),
+        lc("703. Kth Largest Element in a Stream", "Easy", "Heap"),
+        lc("78. Subsets", "Medium", "Backtracking"),
+        lc("39. Combination Sum", "Medium", "Backtracking"),
+        lc("46. Permutations", "Medium", "Backtracking"),
+        lc("79. Word Search", "Medium", "Backtracking"),
+        lc("17. Letter Combinations of a Phone Number", "Medium", "Backtracking")
+      ]
+    },
+    {
+      title: "Stage 1I: Dynamic Programming",
+      focus: "Define state in one sentence, write recurrence, then handle base cases.",
+      topic: "Dynamic Programming",
+      problems: [
+        lc("70. Climbing Stairs", "Easy", "Dynamic Programming"),
+        lc("198. House Robber", "Medium", "Dynamic Programming"),
+        lc("213. House Robber II", "Medium", "Dynamic Programming"),
+        lc("322. Coin Change", "Medium", "Dynamic Programming"),
+        lc("300. Longest Increasing Subsequence", "Medium", "Dynamic Programming"),
+        lc("139. Word Break", "Medium", "Dynamic Programming"),
+        lc("416. Partition Equal Subset Sum", "Medium", "Dynamic Programming"),
+        lc("1143. Longest Common Subsequence", "Medium", "Dynamic Programming"),
+        lc("62. Unique Paths", "Medium", "Dynamic Programming"),
+        lc("64. Minimum Path Sum", "Medium", "Dynamic Programming")
+      ]
+    },
+    {
+      title: "Stage 1J: Advanced Mix",
+      focus: "Handle design-style data structures, union-find, tries, and harder graph/tree follow-ups.",
+      topic: "Advanced Mix",
+      problems: [
+        lc("208. Implement Trie (Prefix Tree)", "Medium", "Trie"),
+        lc("211. Design Add and Search Words Data Structure", "Medium", "Trie"),
+        lc("212. Word Search II", "Hard", "Trie"),
+        lc("721. Accounts Merge", "Medium", "Union Find"),
+        lc("684. Redundant Connection", "Medium", "Union Find"),
+        lc("743. Network Delay Time", "Medium", "Graphs / Dijkstra"),
+        lc("787. Cheapest Flights Within K Stops", "Medium", "Graphs / Dijkstra"),
+        lc("332. Reconstruct Itinerary", "Hard", "Graphs"),
+        lc("124. Binary Tree Maximum Path Sum", "Hard", "Trees"),
+        lc("4. Median of Two Sorted Arrays", "Hard", "Binary Search")
+      ]
+    }
+  ];
+
+  const stageTwoGroups = [
+    {
+      title: "Stage 2A: Arrays + Hashing II",
+      focus: "Handle matrix transforms, randomization structures, and prefix-sum variants.",
+      topic: "Arrays / Hashing",
+      problems: [
+        lc("118. Pascal's Triangle", "Easy", "Arrays / Hashing"),
+        lc("169. Majority Element", "Easy", "Arrays / Hashing"),
+        lc("229. Majority Element II", "Medium", "Arrays / Hashing"),
+        lc("73. Set Matrix Zeroes", "Medium", "Arrays / Hashing"),
+        lc("54. Spiral Matrix", "Medium", "Arrays / Hashing"),
+        lc("48. Rotate Image", "Medium", "Arrays / Hashing"),
+        lc("380. Insert Delete GetRandom O(1)", "Medium", "Arrays / Hashing"),
+        lc("41. First Missing Positive", "Hard", "Arrays / Hashing"),
+        lc("523. Continuous Subarray Sum", "Medium", "Arrays / Hashing"),
+        lc("271. Encode and Decode Strings", "Medium", "Arrays / Hashing")
+      ]
+    },
+    {
+      title: "Stage 2B: Two Pointers + Intervals II",
+      focus: "Practice sorted-array moves, in-place edits, and scheduling boundaries.",
+      topic: "Two Pointers / Intervals",
+      problems: [
+        lc("881. Boats to Save People", "Medium", "Two Pointers"),
+        lc("977. Squares of a Sorted Array", "Easy", "Two Pointers"),
+        lc("283. Move Zeroes", "Easy", "Two Pointers"),
+        lc("31. Next Permutation", "Medium", "Two Pointers"),
+        lc("75. Sort Colors", "Medium", "Two Pointers"),
+        lc("88. Merge Sorted Array", "Easy", "Two Pointers"),
+        lc("252. Meeting Rooms", "Easy", "Intervals"),
+        lc("253. Meeting Rooms II", "Medium", "Intervals"),
+        lc("452. Minimum Number of Arrows to Burst Balloons", "Medium", "Intervals"),
+        lc("763. Partition Labels", "Medium", "Intervals")
+      ]
+    },
+    {
+      title: "Stage 2C: Strings + Sliding Windows II",
+      focus: "Work through parsing, compression, and less direct window constraints.",
+      topic: "Strings / Sliding Window",
+      problems: [
+        lc("14. Longest Common Prefix", "Easy", "Strings"),
+        lc("28. Find the Index of the First Occurrence in a String", "Easy", "Strings"),
+        lc("443. String Compression", "Medium", "Strings"),
+        lc("459. Repeated Substring Pattern", "Easy", "Strings"),
+        lc("844. Backspace String Compare", "Easy", "Strings"),
+        lc("1047. Remove All Adjacent Duplicates In String", "Easy", "Strings"),
+        lc("165. Compare Version Numbers", "Medium", "Strings"),
+        lc("6. Zigzag Conversion", "Medium", "Strings"),
+        lc("8. String to Integer (atoi)", "Medium", "Strings"),
+        lc("30. Substring with Concatenation of All Words", "Hard", "Sliding Window")
+      ]
+    },
+    {
+      title: "Stage 2D: Stack + Search II",
+      focus: "Combine monotonic stacks, rotated arrays, and time-indexed search.",
+      topic: "Stack / Binary Search",
+      problems: [
+        lc("33. Search in Rotated Sorted Array", "Medium", "Binary Search"),
+        lc("81. Search in Rotated Sorted Array II", "Medium", "Binary Search"),
+        lc("153. Find Minimum in Rotated Sorted Array", "Medium", "Binary Search"),
+        lc("154. Find Minimum in Rotated Sorted Array II", "Hard", "Binary Search"),
+        lc("981. Time Based Key-Value Store", "Medium", "Binary Search"),
+        lc("735. Asteroid Collision", "Medium", "Stack"),
+        lc("901. Online Stock Span", "Medium", "Stack"),
+        lc("402. Remove K Digits", "Medium", "Stack"),
+        lc("316. Remove Duplicate Letters", "Medium", "Stack"),
+        lc("456. 132 Pattern", "Medium", "Stack")
+      ]
+    },
+    {
+      title: "Stage 2E: Linked Lists II",
+      focus: "Strengthen pointer rewiring with sublist operations and sorted-list variants.",
+      topic: "Linked List",
+      problems: [
+        lc("24. Swap Nodes in Pairs", "Medium", "Linked List"),
+        lc("61. Rotate List", "Medium", "Linked List"),
+        lc("82. Remove Duplicates from Sorted List II", "Medium", "Linked List"),
+        lc("83. Remove Duplicates from Sorted List", "Easy", "Linked List"),
+        lc("86. Partition List", "Medium", "Linked List"),
+        lc("92. Reverse Linked List II", "Medium", "Linked List"),
+        lc("160. Intersection of Two Linked Lists", "Easy", "Linked List"),
+        lc("203. Remove Linked List Elements", "Easy", "Linked List"),
+        lc("234. Palindrome Linked List", "Easy", "Linked List"),
+        lc("328. Odd Even Linked List", "Medium", "Linked List")
+      ]
+    },
+    {
+      title: "Stage 2F: Trees II",
+      focus: "Build and validate trees, then practice traversal contracts explicitly.",
+      topic: "Trees",
+      problems: [
+        lc("98. Validate Binary Search Tree", "Medium", "Trees"),
+        lc("230. Kth Smallest Element in a BST", "Medium", "Trees"),
+        lc("105. Construct Binary Tree from Preorder and Inorder Traversal", "Medium", "Trees"),
+        lc("106. Construct Binary Tree from Inorder and Postorder Traversal", "Medium", "Trees"),
+        lc("114. Flatten Binary Tree to Linked List", "Medium", "Trees"),
+        lc("144. Binary Tree Preorder Traversal", "Easy", "Trees"),
+        lc("145. Binary Tree Postorder Traversal", "Easy", "Trees"),
+        lc("94. Binary Tree Inorder Traversal", "Easy", "Trees"),
+        lc("112. Path Sum", "Easy", "Trees"),
+        lc("113. Path Sum II", "Medium", "Trees")
+      ]
+    },
+    {
+      title: "Stage 2G: Graphs II",
+      focus: "Cover graph validity, border traversal, equation graphs, and bridge detection.",
+      topic: "Graphs",
+      problems: [
+        lc("130. Surrounded Regions", "Medium", "Graphs"),
+        lc("261. Graph Valid Tree", "Medium", "Graphs"),
+        lc("323. Number of Connected Components in an Undirected Graph", "Medium", "Graphs"),
+        lc("286. Walls and Gates", "Medium", "Graphs"),
+        lc("399. Evaluate Division", "Medium", "Graphs"),
+        lc("797. All Paths From Source to Target", "Medium", "Graphs"),
+        lc("785. Is Graph Bipartite?", "Medium", "Graphs"),
+        lc("990. Satisfiability of Equality Equations", "Medium", "Graphs"),
+        lc("1192. Critical Connections in a Network", "Hard", "Graphs"),
+        lc("269. Alien Dictionary", "Hard", "Graphs")
+      ]
+    },
+    {
+      title: "Stage 2H: Heap + Greedy II",
+      focus: "Use priority queues and exchange arguments for scheduling and ordering.",
+      topic: "Heap / Greedy",
+      problems: [
+        lc("692. Top K Frequent Words", "Medium", "Heap"),
+        lc("1046. Last Stone Weight", "Easy", "Heap"),
+        lc("355. Design Twitter", "Medium", "Heap"),
+        lc("502. IPO", "Hard", "Heap"),
+        lc("630. Course Schedule III", "Hard", "Greedy"),
+        lc("767. Reorganize String", "Medium", "Greedy"),
+        lc("134. Gas Station", "Medium", "Greedy"),
+        lc("135. Candy", "Hard", "Greedy"),
+        lc("406. Queue Reconstruction by Height", "Medium", "Greedy"),
+        lc("45. Jump Game II", "Medium", "Greedy")
+      ]
+    },
+    {
+      title: "Stage 2I: Backtracking + DP II",
+      focus: "Blend exhaustive search with memoization and recurrence design.",
+      topic: "Backtracking / DP",
+      problems: [
+        lc("90. Subsets II", "Medium", "Backtracking"),
+        lc("40. Combination Sum II", "Medium", "Backtracking"),
+        lc("77. Combinations", "Medium", "Backtracking"),
+        lc("131. Palindrome Partitioning", "Medium", "Backtracking"),
+        lc("93. Restore IP Addresses", "Medium", "Backtracking"),
+        lc("51. N-Queens", "Hard", "Backtracking"),
+        lc("52. N-Queens II", "Hard", "Backtracking"),
+        lc("698. Partition to K Equal Sum Subsets", "Medium", "Backtracking"),
+        lc("784. Letter Case Permutation", "Medium", "Backtracking"),
+        lc("47. Permutations II", "Medium", "Backtracking")
+      ]
+    },
+    {
+      title: "Stage 2J: Dynamic Programming II",
+      focus: "Practice common one-dimensional and grid-style recurrence shapes.",
+      topic: "Dynamic Programming",
+      problems: [
+        lc("53. Maximum Subarray", "Medium", "Dynamic Programming"),
+        lc("55. Jump Game", "Medium", "Dynamic Programming"),
+        lc("91. Decode Ways", "Medium", "Dynamic Programming"),
+        lc("120. Triangle", "Medium", "Dynamic Programming"),
+        lc("221. Maximal Square", "Medium", "Dynamic Programming"),
+        lc("279. Perfect Squares", "Medium", "Dynamic Programming"),
+        lc("377. Combination Sum IV", "Medium", "Dynamic Programming"),
+        lc("494. Target Sum", "Medium", "Dynamic Programming"),
+        lc("746. Min Cost Climbing Stairs", "Easy", "Dynamic Programming"),
+        lc("518. Coin Change II", "Medium", "Dynamic Programming")
+      ]
+    }
+  ];
+
+  const stageThreeGroups = [
+    {
+      title: "Stage 3A: Arrays + Hashing III",
+      focus: "Handle counting, ordering, and harder geometry-style array problems.",
+      topic: "Arrays / Hashing",
+      problems: [
+        lc("315. Count of Smaller Numbers After Self", "Hard", "Arrays / Hashing"),
+        lc("493. Reverse Pairs", "Hard", "Arrays / Hashing"),
+        lc("327. Count of Range Sum", "Hard", "Arrays / Hashing"),
+        lc("164. Maximum Gap", "Hard", "Arrays / Hashing"),
+        lc("287. Find the Duplicate Number", "Medium", "Arrays / Hashing"),
+        lc("442. Find All Duplicates in an Array", "Medium", "Arrays / Hashing"),
+        lc("448. Find All Numbers Disappeared in an Array", "Easy", "Arrays / Hashing"),
+        lc("974. Subarray Sums Divisible by K", "Medium", "Arrays / Hashing"),
+        lc("525. Contiguous Array", "Medium", "Arrays / Hashing"),
+        lc("149. Max Points on a Line", "Hard", "Arrays / Hashing")
+      ]
+    },
+    {
+      title: "Stage 3B: Two Pointers III",
+      focus: "Practice higher-constraint pointer movement and sorted-subarray reasoning.",
+      topic: "Two Pointers",
+      problems: [
+        lc("18. 4Sum", "Medium", "Two Pointers"),
+        lc("16. 3Sum Closest", "Medium", "Two Pointers"),
+        lc("259. 3Sum Smaller", "Medium", "Two Pointers"),
+        lc("360. Sort Transformed Array", "Medium", "Two Pointers"),
+        lc("658. Find K Closest Elements", "Medium", "Two Pointers"),
+        lc("845. Longest Mountain in Array", "Medium", "Two Pointers"),
+        lc("713. Subarray Product Less Than K", "Medium", "Two Pointers"),
+        lc("923. 3Sum With Multiplicity", "Medium", "Two Pointers"),
+        lc("1574. Shortest Subarray to be Removed to Make Array Sorted", "Medium", "Two Pointers"),
+        lc("1004. Max Consecutive Ones III", "Medium", "Sliding Window")
+      ]
+    },
+    {
+      title: "Stage 3C: Advanced Strings",
+      focus: "Work through edit-distance, matching, decomposition, and hard parsing.",
+      topic: "Strings / DP",
+      problems: [
+        lc("10. Regular Expression Matching", "Hard", "Strings / DP"),
+        lc("44. Wildcard Matching", "Hard", "Strings / DP"),
+        lc("72. Edit Distance", "Hard", "Strings / DP"),
+        lc("68. Text Justification", "Hard", "Strings"),
+        lc("87. Scramble String", "Hard", "Strings / DP"),
+        lc("97. Interleaving String", "Medium", "Strings / DP"),
+        lc("115. Distinct Subsequences", "Hard", "Strings / DP"),
+        lc("126. Word Ladder II", "Hard", "Strings / Graphs"),
+        lc("214. Shortest Palindrome", "Hard", "Strings"),
+        lc("726. Number of Atoms", "Hard", "Strings")
+      ]
+    },
+    {
+      title: "Stage 3D: Advanced Stack + Search",
+      focus: "Solve calculator, rectangle, and kth-answer problems with exact invariants.",
+      topic: "Stack / Binary Search",
+      problems: [
+        lc("224. Basic Calculator", "Hard", "Stack"),
+        lc("227. Basic Calculator II", "Medium", "Stack"),
+        lc("772. Basic Calculator III", "Hard", "Stack"),
+        lc("85. Maximal Rectangle", "Hard", "Stack"),
+        lc("410. Split Array Largest Sum", "Hard", "Binary Search"),
+        lc("668. Kth Smallest Number in Multiplication Table", "Hard", "Binary Search"),
+        lc("719. Find K-th Smallest Pair Distance", "Hard", "Binary Search"),
+        lc("774. Minimize Max Distance to Gas Station", "Hard", "Binary Search"),
+        lc("862. Shortest Subarray with Sum at Least K", "Hard", "Deque"),
+        lc("907. Sum of Subarray Minimums", "Medium", "Stack")
+      ]
+    },
+    {
+      title: "Stage 3E: Design + Linked Structures",
+      focus: "Practice data-structure APIs where state changes are the main difficulty.",
+      topic: "Design / Linked Structures",
+      problems: [
+        lc("147. Insertion Sort List", "Medium", "Linked List"),
+        lc("148. Sort List", "Medium", "Linked List"),
+        lc("430. Flatten a Multilevel Doubly Linked List", "Medium", "Linked List"),
+        lc("460. LFU Cache", "Hard", "Design"),
+        lc("707. Design Linked List", "Medium", "Design"),
+        lc("622. Design Circular Queue", "Medium", "Design"),
+        lc("641. Design Circular Deque", "Medium", "Design"),
+        lc("705. Design HashSet", "Easy", "Design"),
+        lc("706. Design HashMap", "Easy", "Design"),
+        lc("1206. Design Skiplist", "Hard", "Design")
+      ]
+    },
+    {
+      title: "Stage 3F: Trees III",
+      focus: "Cover tree recovery, serialization, iterators, and construction variants.",
+      topic: "Trees",
+      problems: [
+        lc("99. Recover Binary Search Tree", "Medium", "Trees"),
+        lc("108. Convert Sorted Array to Binary Search Tree", "Easy", "Trees"),
+        lc("109. Convert Sorted List to Binary Search Tree", "Medium", "Trees"),
+        lc("116. Populating Next Right Pointers in Each Node", "Medium", "Trees"),
+        lc("117. Populating Next Right Pointers in Each Node II", "Medium", "Trees"),
+        lc("129. Sum Root to Leaf Numbers", "Medium", "Trees"),
+        lc("173. Binary Search Tree Iterator", "Medium", "Trees"),
+        lc("222. Count Complete Tree Nodes", "Medium", "Trees"),
+        lc("297. Serialize and Deserialize Binary Tree", "Hard", "Trees"),
+        lc("449. Serialize and Deserialize BST", "Medium", "Trees")
+      ]
+    },
+    {
+      title: "Stage 3G: Graphs III",
+      focus: "Use graph modeling for routes, components, island variants, and all-state BFS.",
+      topic: "Graphs",
+      problems: [
+        lc("310. Minimum Height Trees", "Medium", "Graphs"),
+        lc("329. Longest Increasing Path in a Matrix", "Hard", "Graphs"),
+        lc("444. Sequence Reconstruction", "Medium", "Graphs"),
+        lc("547. Number of Provinces", "Medium", "Graphs"),
+        lc("685. Redundant Connection II", "Hard", "Graphs"),
+        lc("694. Number of Distinct Islands", "Medium", "Graphs"),
+        lc("778. Swim in Rising Water", "Hard", "Graphs"),
+        lc("815. Bus Routes", "Hard", "Graphs"),
+        lc("847. Shortest Path Visiting All Nodes", "Hard", "Graphs"),
+        lc("959. Regions Cut By Slashes", "Medium", "Graphs")
+      ]
+    },
+    {
+      title: "Stage 3H: Heap + Greedy III",
+      focus: "Use heaps for medians, ranges, water trapping, and scheduling under constraints.",
+      topic: "Heap / Greedy",
+      problems: [
+        lc("407. Trapping Rain Water II", "Hard", "Heap"),
+        lc("480. Sliding Window Median", "Hard", "Heap"),
+        lc("632. Smallest Range Covering Elements from K Lists", "Hard", "Heap"),
+        lc("659. Split Array into Consecutive Subsequences", "Medium", "Greedy"),
+        lc("871. Minimum Number of Refueling Stops", "Hard", "Heap"),
+        lc("857. Minimum Cost to Hire K Workers", "Hard", "Heap"),
+        lc("358. Rearrange String k Distance Apart", "Hard", "Heap"),
+        lc("1054. Distant Barcodes", "Medium", "Greedy"),
+        lc("1167. Minimum Cost to Connect Sticks", "Medium", "Heap"),
+        lc("1642. Furthest Building You Can Reach", "Medium", "Heap")
+      ]
+    },
+    {
+      title: "Stage 3I: Backtracking III",
+      focus: "Practice constraint-heavy DFS where pruning makes the solution viable.",
+      topic: "Backtracking",
+      problems: [
+        lc("37. Sudoku Solver", "Hard", "Backtracking"),
+        lc("140. Word Break II", "Hard", "Backtracking"),
+        lc("282. Expression Add Operators", "Hard", "Backtracking"),
+        lc("291. Word Pattern II", "Medium", "Backtracking"),
+        lc("254. Factor Combinations", "Medium", "Backtracking"),
+        lc("267. Palindrome Permutation II", "Medium", "Backtracking"),
+        lc("301. Remove Invalid Parentheses", "Hard", "Backtracking"),
+        lc("489. Robot Room Cleaner", "Hard", "Backtracking"),
+        lc("679. 24 Game", "Hard", "Backtracking"),
+        lc("996. Number of Squareful Arrays", "Hard", "Backtracking")
+      ]
+    },
+    {
+      title: "Stage 3J: Dynamic Programming III",
+      focus: "Finish with hard DP and state-space problems that reward careful formulation.",
+      topic: "Dynamic Programming",
+      problems: [
+        lc("32. Longest Valid Parentheses", "Hard", "Dynamic Programming"),
+        lc("123. Best Time to Buy and Sell Stock III", "Hard", "Dynamic Programming"),
+        lc("188. Best Time to Buy and Sell Stock IV", "Hard", "Dynamic Programming"),
+        lc("312. Burst Balloons", "Hard", "Dynamic Programming"),
+        lc("354. Russian Doll Envelopes", "Hard", "Dynamic Programming"),
+        lc("368. Largest Divisible Subset", "Medium", "Dynamic Programming"),
+        lc("403. Frog Jump", "Hard", "Dynamic Programming"),
+        lc("446. Arithmetic Slices II - Subsequence", "Hard", "Dynamic Programming"),
+        lc("472. Concatenated Words", "Hard", "Dynamic Programming"),
+        lc("552. Student Attendance Record II", "Hard", "Dynamic Programming")
+      ]
+    }
+  ];
+
+  return {
+    id: "leetcode-top-300",
+    title: "LeetCode Top 300",
+    date: "3 stages · 300 problems",
+    summary: "Three 100-problem stages covering broad, high-frequency LeetCode categories without flattening everything into one list.",
+    focus: ["300 problems", "3 stages", "High-frequency patterns", "Visual learning"],
+    phases: [
+      buildStagePhase(1, "Core 100", "Problems 1-100", stageOneGroups, "Foundation coverage across the core LeetCode patterns."),
+      buildStagePhase(2, "Expansion 100", "Problems 101-200", stageTwoGroups, "Second-pass breadth with more variants, designs, and mixed constraints."),
+      buildStagePhase(3, "Advanced 100", "Problems 201-300", stageThreeGroups, "Harder variants and advanced state-space problems after the core stages.")
+    ]
+  };
+}
+
+function buildStagePhase(stageNumber, title, date, groups, summary) {
+  return {
+    id: `stage-${stageNumber}`,
+    title: `Stage ${stageNumber}: ${title}`,
+    date,
+    summary,
+    focus: ["High frequency", "Broad coverage", "Pattern progression", "Execution attempts"],
+    days: groups.map((group, groupIndex) => ({
+      id: `stage-${stageNumber}-group-${groupIndex + 1}`,
+      label: `S${stageNumber}.${groupIndex + 1}`,
+      date: `Block ${groupIndex + 1}`,
+      title: group.title.replace(/^Stage \d[A-J]:\s*/, ""),
+      time: "2 focused sessions",
+      focus: group.focus,
+      tasks: group.problems
+    }))
+  };
+}
+
+const problemSetTemplates = [
+  buildStageOneHundredTemplate()
+];
+
+function findTemplateProblemRecord(raw) {
+  const lookup = problemId(raw);
+  for (const template of problemSetTemplates) {
+    for (const phase of template.phases || []) {
+      for (const day of phase.days || []) {
+        for (const task of day.tasks || []) {
+          const record = makeProblemRecord(typeof task === "string" ? task : task.title, typeof task === "object" ? task : {});
+          if (record.id === lookup || record.title === raw) return record;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+function makeId(prefix = "item") {
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function parseCompanies(value) {
+  if (Array.isArray(value)) return value.map((item) => String(item).trim()).filter(Boolean);
+  if (!value) return [];
+  return String(value)
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function makeProblemRecord(title, extra = {}) {
+  const cleanTitle = String(title || "").trim();
+  return {
+    id: extra.id || problemId(cleanTitle),
+    title: cleanTitle,
+    url: extra.url || problemBriefs[cleanTitle]?.url || leetcodeUrl(cleanTitle),
+    difficulty: extra.difficulty || "",
+    topic: extra.topic || "",
+    focus: extra.focus || "",
+    frequency: extra.frequency ?? extra.frequencyScore ?? null,
+    frequencyLabel: extra.frequencyLabel || (extra.frequency || extra.frequencyScore ? String(extra.frequency ?? extra.frequencyScore) : "Not sourced"),
+    companies: parseCompanies(extra.companies),
+    source: extra.source || "Curated seed list; measured frequency and company tags not attached."
+  };
+}
+
+function collectPlanProblems(phases) {
+  const problems = {};
+  phases.forEach((phase) => {
+    phase.days.forEach((day) => {
+      day.tasks.forEach((task) => {
+        const record = makeProblemRecord(typeof task === "string" ? task : task.title, typeof task === "object" ? task : {});
+        problems[record.id] = { ...problems[record.id], ...record };
+      });
+    });
+  });
+  return problems;
+}
+
+function createPlanFromPhases(source, options = {}) {
+  const phases = structuredClone(source.phases || (source.days ? [{ ...source, days: source.days }] : source));
+  return {
+    id: options.id || makeId("plan"),
+    title: options.title || source.title || "Problem Set",
+    date: options.date || source.date || "Custom set",
+    summary: options.summary || source.summary || "A customizable LeetCode problem set.",
+    focus: [...(source.focus || [])],
+    builtIn: Boolean(options.builtIn),
+    phases,
+    problems: collectPlanProblems(phases)
+  };
+}
+
+function createTemplatePlan(template) {
+  return normalizePlan(createPlanFromPhases(template, {
+    id: makeId(template.id),
+    title: template.title,
+    date: template.date,
+    summary: template.summary
+  }));
+}
+
+function initialState() {
+  const stagedPlan = { ...createTemplatePlan(problemSetTemplates[0]), id: "leetcode-top-300-default", builtIn: true };
+  return {
+    schemaVersion: 2,
+    activePlanId: stagedPlan.id,
+    plans: [stagedPlan],
+    activePhase: 0,
+    activeDayByPhase: {},
+    selectedProblem: "",
+    selectedProblemId: "",
+    timerSeconds: 45 * 60,
+    progress: {},
+    stepProgress: {},
+    codeByProblem: {},
+    attemptsByProblem: {},
+    codeLanguage: "python",
+    visualStep: 0,
+    scratchpads: {},
+    notes: ""
+  };
+}
 
 let state = loadState();
 let timerId = null;
@@ -949,13 +1974,57 @@ function loadState() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY) || "{}";
     const parsed = JSON.parse(saved);
+    const base = initialState();
+    if (!Object.keys(parsed).length) return base;
     if (parsed.codeLanguage !== "python") {
       parsed.codeByProblem = {};
       parsed.codeLanguage = "python";
     }
-    return { ...defaultState, ...parsed };
+    if (Array.isArray(parsed.plans) && parsed.plans.length) {
+      const stagePlan = { ...createTemplatePlan(problemSetTemplates[0]), id: "leetcode-top-300-default", builtIn: true };
+      let plans = parsed.plans
+        .map(normalizePlan)
+        .filter((plan) => plan.title && plan.phases?.length);
+      plans = plans.map((plan) => (plan.id === stagePlan.id ? stagePlan : plan));
+      if (!plans.some((plan) => plan.id === stagePlan.id)) plans.unshift(stagePlan);
+      const activePlanId = plans.some((plan) => plan.id === parsed.activePlanId) ? parsed.activePlanId : plans[0].id;
+      const next = { ...base, ...parsed, schemaVersion: 2, plans, activePlanId };
+      if (activePlanId !== parsed.activePlanId) {
+        const first = getFirstPlanProblem(plans.find((plan) => plan.id === activePlanId));
+        next.selectedProblem = first.title;
+        next.selectedProblemId = first.id;
+        next.activePhase = 0;
+      }
+      syncLoadedSelection(next);
+      return next;
+    }
+    return base;
   } catch {
-    return { ...defaultState };
+    return initialState();
+  }
+}
+
+function getFirstPlanProblem(plan) {
+  const firstTask = plan?.phases?.[0]?.days?.[0]?.tasks?.[0] || "";
+  return plan?.problems?.[firstTask] || makeProblemRecord(firstTask);
+}
+
+function syncLoadedSelection(nextState) {
+  const plan = nextState.plans.find((item) => item.id === nextState.activePlanId);
+  if (!plan || !nextState.selectedProblemId) return;
+  for (let phaseIndex = 0; phaseIndex < plan.phases.length; phaseIndex += 1) {
+    const phase = plan.phases[phaseIndex];
+    for (let dayIndex = 0; dayIndex < phase.days.length; dayIndex += 1) {
+      const day = phase.days[dayIndex];
+      const found = day.tasks.some((task) => {
+        const record = plan.problems[task] || makeProblemRecord(task);
+        return record.id === nextState.selectedProblemId;
+      });
+      if (!found) continue;
+      nextState.activePhase = phaseIndex;
+      nextState.activeDayByPhase[`${plan.id}:${phase.id}`] = dayIndex;
+      return;
+    }
   }
 }
 
@@ -965,54 +2034,188 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
 }
 
-function allPhases() {
-  const phases = structuredClone(seedPlan);
-  state.customProblems.forEach((problem) => {
-    const phase = phases.find((item) => item.id === problem.phaseId) || phases[0];
-    let day = phase.days.find((item) => item.id === `custom-${problem.topic.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`);
-    if (!day) {
-      day = {
-        id: `custom-${problem.topic.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-        label: "Custom",
-        date: "Custom",
-        title: problem.topic,
-        time: "Flexible",
-        focus: problem.focus || "Custom practice problem.",
-        tasks: []
-      };
-      phase.days.push(day);
-    }
-    day.tasks.push(problem.name);
-    if (problem.focus && !phase.focus.includes(problem.topic)) phase.focus.push(problem.topic);
+function normalizePlan(plan) {
+  const normalized = {
+    id: plan.id || makeId("plan"),
+    title: plan.title || "Problem Set",
+    date: plan.date || "Custom set",
+    summary: plan.summary || "A customizable LeetCode problem set.",
+    focus: [...(plan.focus || [])],
+    builtIn: Boolean(plan.builtIn),
+    phases: structuredClone(plan.phases || []),
+    problems: { ...(plan.problems || {}) }
+  };
+  normalized.phases.forEach((phase, phaseIndex) => {
+    phase.id ||= `phase-${phaseIndex + 1}`;
+    phase.title ||= normalized.title;
+    phase.date ||= normalized.date;
+    phase.summary ||= normalized.summary;
+    phase.focus ||= [...normalized.focus];
+    phase.days ||= [];
+    phase.days.forEach((day, dayIndex) => {
+      day.id ||= `day-${dayIndex + 1}`;
+      day.label ||= `Day ${dayIndex + 1}`;
+      day.date ||= day.label;
+      day.title ||= "Practice";
+      day.time ||= "Flexible";
+      day.focus ||= "Practice deliberately and review missed cases.";
+      day.tasks ||= [];
+      day.tasks = day.tasks.map((task) => {
+        const record = makeProblemRecord(typeof task === "string" ? task : task.title, typeof task === "object" ? task : {});
+        normalized.problems[record.id] = { ...normalized.problems[record.id], ...record };
+        return typeof task === "string" ? task : record.id;
+      });
+    });
   });
-  return phases;
+  if (!normalized.phases.length) {
+    normalized.phases = [{
+      id: "week",
+      title: normalized.title,
+      date: normalized.date,
+      summary: normalized.summary,
+      focus: normalized.focus,
+      days: createBlankWeekDays()
+    }];
+  }
+  return normalized;
+}
+
+function createBlankWeekDays() {
+  return ["Mon", "Tue", "Wed", "Thu", "Fri"].map((label, index) => ({
+    id: label.toLowerCase(),
+    label,
+    date: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][index],
+    title: `${label} Practice`,
+    time: "Flexible",
+    focus: "Add problems for this day.",
+    tasks: []
+  }));
+}
+
+function createBlankPlan() {
+  return normalizePlan({
+    id: makeId("problem-set"),
+    title: "New Problem Set",
+    date: "Custom set",
+    summary: "A customizable LeetCode problem set.",
+    focus: [],
+    phases: [{
+      id: "week",
+      title: "Custom Practice",
+      date: "Custom set",
+      summary: "A customizable LeetCode problem set.",
+      focus: [],
+      days: createBlankWeekDays()
+    }],
+    problems: {}
+  });
+}
+
+function getActivePlan() {
+  const plan = state.plans.find((item) => item.id === state.activePlanId) || state.plans[0];
+  if (!plan) {
+    const fallback = { ...createTemplatePlan(problemSetTemplates[0]), id: "leetcode-top-300-default", builtIn: true };
+    state.plans = [fallback];
+    state.activePlanId = fallback.id;
+    return fallback;
+  }
+  return plan;
+}
+
+function allPhases() {
+  return getActivePlan().phases;
 }
 
 function problemId(problem) {
-  return problem.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return String(problem || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 function getActivePhase() {
-  return allPhases()[state.activePhase];
+  const phases = allPhases();
+  state.activePhase = Math.min(state.activePhase || 0, Math.max(phases.length - 1, 0));
+  return phases[state.activePhase] || phases[0];
 }
 
 function getActiveDay() {
   const phase = getActivePhase();
-  const index = state.activeDayByPhase[phase.id] || 0;
+  const index = state.activeDayByPhase[phaseKey(phase)] || 0;
   return phase.days[index] || phase.days[0];
 }
 
+function phaseKey(phase) {
+  return `${getActivePlan().id}:${phase.id}`;
+}
+
+function getProblemRecord(problem) {
+  const plan = getActivePlan();
+  if (typeof problem === "object" && problem) return makeProblemRecord(problem.title, problem);
+  const raw = String(problem || "");
+  const saved = plan.problems[raw] || plan.problems[problemId(raw)];
+  const canonical = findTemplateProblemRecord(raw) || (saved ? findTemplateProblemRecord(saved.id || saved.title) : null);
+  if (saved && canonical) return makeProblemRecord(canonical.title, { ...saved, ...canonical, title: canonical.title });
+  if (canonical) return canonical;
+  return saved ? makeProblemRecord(saved.title || raw, saved) : makeProblemRecord(raw);
+}
+
+function getProblemTitle(problem) {
+  return getProblemRecord(problem).title.replace(/^\d+\.\s*/, "");
+}
+
+function stripProblemNumber(title) {
+  return String(title || "").replace(/^\d+\.\s*/, "");
+}
+
+function getProblemKey(problem) {
+  return `${getActivePlan().id}:${getProblemRecord(problem).id}`;
+}
+
+function getProblemAttempts(problem) {
+  return state.attemptsByProblem[getProblemKey(problem)] || [];
+}
+
+function findProblemLocation(problem) {
+  const record = getProblemRecord(problem);
+  const plan = getActivePlan();
+  for (let phaseIndex = 0; phaseIndex < plan.phases.length; phaseIndex += 1) {
+    const phase = plan.phases[phaseIndex];
+    for (let dayIndex = 0; dayIndex < phase.days.length; dayIndex += 1) {
+      const day = phase.days[dayIndex];
+      if (day.tasks.some((task) => getProblemRecord(task).id === record.id)) {
+        return { phase, phaseIndex, dayIndex };
+      }
+    }
+  }
+  return null;
+}
+
 function getProblems(phase) {
-  return phase.days.flatMap((day) => day.tasks.map((task) => ({ ...day, problem: task, problemId: problemId(task) })));
+  return phase.days.flatMap((day) => day.tasks.map((task) => {
+    const record = getProblemRecord(task);
+    return { ...day, problem: record.title, problemId: record.id, problemRecord: record };
+  }));
+}
+
+function getActiveBlockProblems() {
+  const day = getActiveDay();
+  return day.tasks.map((task) => {
+    const record = getProblemRecord(task);
+    return { ...day, problem: record.title, problemId: record.id, problemRecord: record };
+  });
 }
 
 function isProblemDone(problem) {
-  return Boolean(state.progress[problemId(problem)]);
+  return Boolean(state.progress[getProblemKey(problem)]);
 }
 
 function setSelectedProblem(problem) {
-  state.selectedProblem = problem;
-  state.selectedProblemId = problemId(problem);
+  const record = getProblemRecord(problem);
+  const location = findProblemLocation(record.title);
+  state.selectedProblem = record.title;
+  state.selectedProblemId = record.id;
+  if (location) {
+    state.activePhase = location.phaseIndex;
+    state.activeDayByPhase[phaseKey(location.phase)] = location.dayIndex;
+  }
   state.visualStep = 0;
   stopVisualPlayback();
   saveState();
@@ -1023,25 +2226,68 @@ function setSelectedProblem(problem) {
 }
 
 function inferVisualKey(problem) {
-  const text = problem.toLowerCase();
-  if (problemVisualMap[problem]) return problemVisualMap[problem];
-  if (text.includes("island") || text.includes("grid") || text.includes("matrix") || text.includes("flood")) return "bfsGrid";
-  if (text.includes("binary search") || text.includes("koko") || text.includes("position")) return "binarySearch";
-  if (text.includes("substring") || text.includes("window") || text.includes("replacement")) return "slidingWindow";
-  if (text.includes("k closest") || text.includes("kth") || text.includes("heap") || text.includes("priority")) return "heap";
-  if (text.includes("course") || text.includes("schedule") || text.includes("topological")) return "topo";
-  if (text.includes("network") || text.includes("flight") || text.includes("dijkstra") || text.includes("weighted")) return "dijkstra";
-  if (text.includes("tree") || text.includes("view")) return "treeBfs";
-  if (text.includes("account") || text.includes("province") || text.includes("union")) return "unionFind";
-  if (text.includes("model") || text.includes("retrieval") || text.includes("ranking") || text.includes("classifier") || text.includes("embedding")) return "mlSystem";
+  const record = getProblemRecord(problem);
+  const normalized = stripProblemNumber(record.title);
+  const titleText = normalized.toLowerCase();
+  const text = `${titleText} ${record.topic || ""} ${record.focus || ""}`.toLowerCase();
+  if (problemVisualConfigs[record.title]) return problemVisualConfigs[record.title].key;
+  if (problemVisualConfigs[normalized]) return problemVisualConfigs[normalized].key;
+  if (problemVisualMap[record.title]) return problemVisualMap[record.title];
+  if (problemVisualMap[normalized]) return problemVisualMap[normalized];
+  if (titleText.includes("matrix") || titleText.includes("rotate image") || titleText.includes("spiral") || titleText.includes("island") || titleText.includes("grid") || titleText.includes("flood")) return "bfsGrid";
+  if (titleText.includes("binary search") || titleText.includes("koko") || titleText.includes("position") || titleText.includes("search in rotated")) return "binarySearch";
+  if (titleText.includes("substring") || titleText.includes("window") || titleText.includes("replacement") || titleText.includes("palindrome") || titleText.includes("container")) return "slidingWindow";
+  if (titleText.includes("k closest") || titleText.includes("kth") || titleText.includes("heap") || titleText.includes("priority") || titleText.includes("median from data stream")) return "heap";
+  if (titleText.includes("course") || titleText.includes("schedule") || titleText.includes("topological") || titleText.includes("alien dictionary")) return "topo";
+  if (titleText.includes("network") || titleText.includes("flight") || titleText.includes("dijkstra") || titleText.includes("weighted") || titleText.includes("path with minimum effort")) return "dijkstra";
+  if (titleText.includes("tree") || titleText.includes("view") || titleText.includes("trie")) return "treeBfs";
+  if (titleText.includes("account") || titleText.includes("province") || titleText.includes("union") || titleText.includes("component") || titleText.includes("equation") || titleText.includes("satisfiability")) return "unionFind";
+  if (titleText.includes("model") || titleText.includes("retrieval") || titleText.includes("ranking") || titleText.includes("classifier") || titleText.includes("embedding")) return "mlSystem";
+  if (titleText.includes("two sum") || titleText.includes("anagram") || titleText.includes("duplicate") || titleText.includes("top k frequent") || titleText.includes("consecutive") || titleText.includes("subarray sum") || titleText.includes("product of array") || titleText.includes("sudoku") || titleText.includes("majority") || titleText.includes("missing positive")) return "hashMap";
+  if (text.includes("graph")) return "bfsGrid";
+  if (text.includes("dynamic programming") || text.includes("dp")) return "slidingWindow";
+  if (text.includes("backtracking")) return "treeBfs";
+  if (text.includes("prefix") || text.includes("hash") || text.includes("map") || text.includes("set") || text.includes("arrays")) return "hashMap";
+  if (text.includes("two pointers") || text.includes("sliding")) return "slidingWindow";
+  if (text.includes("heap") || text.includes("greedy")) return "heap";
   return "bfsGrid";
+}
+
+function getProblemVisual(problem) {
+  const record = getProblemRecord(problem);
+  const config = problemVisualConfigs[record.title] || problemVisualConfigs[stripProblemNumber(record.title)];
+  if (config) {
+    const base = visualModels[config.key] || visualModels.hashMap;
+    return { ...base, ...config };
+  }
+
+  const key = inferVisualKey(record);
+  const base = visualModels[key] || visualModels.bfsGrid;
+  const title = stripProblemNumber(record.title);
+  const topic = record.topic || base.pattern;
+  return {
+    ...base,
+    key,
+    title: `${title} Visual Model`,
+    summary: record.focus || `Use the ${base.pattern} model for this ${topic} problem.`,
+    steps: [
+      `Map the prompt to ${base.pattern}.`,
+      record.focus || base.steps[0],
+      "Trace the sample input through the state changes before coding."
+    ],
+    frames: animationCopy[key].map(([frameTitle, note], index) => [
+      frameTitle,
+      `${title}: ${note}`,
+      [title, topic, base.pattern].filter(Boolean),
+      [`step ${index + 1}`, record.difficulty || "practice", record.focus || base.summary]
+    ])
+  };
 }
 
 function renderVisualModel() {
   const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
-  const key = inferVisualKey(selected);
-  const visual = visualModels[key];
-  const frames = getAnimation(key);
+  const visual = getProblemVisual(selected);
+  const frames = getVisualFrames(visual);
   state.visualStep = Math.min(state.visualStep || 0, frames.length - 1);
   const frame = frames[state.visualStep];
   $("#visualStage").innerHTML = frame.diagram;
@@ -1062,7 +2308,7 @@ function renderVisualModel() {
 
 function setVisualStep(delta) {
   const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
-  const frames = getAnimation(inferVisualKey(selected));
+  const frames = getVisualFrames(getProblemVisual(selected));
   state.visualStep = (state.visualStep + delta + frames.length) % frames.length;
   saveState();
   renderVisualModel();
@@ -1074,15 +2320,17 @@ function stopVisualPlayback() {
 }
 
 function getHarness(problem) {
-  return problemHarnesses[problem] || null;
+  const record = getProblemRecord(problem);
+  return problemHarnesses[record.title] || problemHarnesses[stripProblemNumber(record.title)] || null;
 }
 
 function getEditorCode(problem) {
-  const key = problemId(problem);
-  const harness = getHarness(problem);
+  const record = getProblemRecord(problem);
+  const key = getProblemKey(record);
+  const harness = getHarness(record.title);
   if (state.codeByProblem[key]) return state.codeByProblem[key];
   if (harness) return harness.stub;
-  const name = problem.replace(/^\d+\.\s*/, "");
+  const name = record.title.replace(/^\d+\.\s*/, "");
   return `class Solution:\n    def solve(self, *args):\n        \"\"\"${name}\n        Add your own test cases once this problem has a built-in harness.\n        \"\"\"\n        pass\n`;
 }
 
@@ -1093,13 +2341,66 @@ function updateEditorGutter() {
 
 function renderCodeEditor() {
   const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
-  $("#codeEditor").value = getEditorCode(selected);
+  const record = getProblemRecord(selected);
+  $("#codeEditor").value = getEditorCode(record.title);
   updateEditorGutter();
-  const harness = getHarness(selected);
-  $("#testOutput").textContent = harness
-    ? `${harness.tests.length} sample tests ready. Implement Solution.${harness.fn}(...) and press Run tests.`
-    : "No built-in test harness for this item yet. You can still write notes or code here.";
+  const harness = getHarness(record.title);
+  if (harness?.className) {
+    $("#testOutput").textContent = `${harness.tests.length} operation test ready. Implement class ${harness.className} and press Run tests.`;
+  } else {
+    $("#testOutput").textContent = harness
+      ? `${harness.tests.length} sample tests ready. Implement Solution.${harness.fn}(...) and press Run tests.`
+      : "No built-in test harness for this item yet. You can still write notes or code here.";
+  }
   renderCodexPrompt();
+  renderSolutionGuide();
+}
+
+function solutionStepsFor(record) {
+  const visual = getProblemVisual(record.title);
+  const brief = problemBriefs[record.title] || problemBriefs[getProblemTitle(record.title)];
+  if (brief) {
+    return [
+      "Restate the input, output, and constraints before coding.",
+      ...brief.hints,
+      "Run the provided examples, then test one boundary case and one failure case."
+    ];
+  }
+  return [
+    `Classify the problem as ${visual.pattern} unless the prompt suggests a stronger pattern.`,
+    ...visual.steps,
+    "Write the simplest correct version first, then state time and space complexity."
+  ];
+}
+
+function renderSolutionGuide() {
+  const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
+  const record = getProblemRecord(selected);
+  const visual = getProblemVisual(record.title);
+  const attempts = getProblemAttempts(record.title);
+  const guide = $("#solutionGuide");
+  const history = $("#attemptHistory");
+  if (!guide || !history) return;
+
+  guide.innerHTML = `
+    <h4>Solution Guide</h4>
+    <p><strong>${escapeHtml(visual.pattern)}</strong> · ${escapeHtml(record.topic || "General practice")}${record.difficulty ? ` · ${escapeHtml(record.difficulty)}` : ""}</p>
+    <p>${escapeHtml(record.focus || visual.summary)}</p>
+    <p>${problemSignalLabels(record).map(escapeHtml).join(" · ")}</p>
+    <ol>${solutionStepsFor(record).map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+    ${record.url ? `<a class="text-link" href="${escapeHtml(record.url)}" target="_blank" rel="noreferrer">Open source problem</a>` : ""}
+  `;
+
+  history.innerHTML = `
+    <h4>Attempts</h4>
+    ${attempts.length ? attempts.slice(0, 5).map((attempt) => `
+      <div class="attempt-row">
+        <strong>${attempt.passed}/${attempt.total} passed</strong>
+        <span>${escapeHtml(new Date(attempt.at).toLocaleString())}</span>
+        <code>${escapeHtml(attempt.summary)}</code>
+      </div>
+    `).join("") : "<p>No runs saved yet.</p>"}
+  `;
 }
 
 function clone(value) {
@@ -1130,7 +2431,8 @@ function escapeHtml(value) {
 
 async function runSelectedTests() {
   const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
-  const harness = getHarness(selected);
+  const record = getProblemRecord(selected);
+  const harness = getHarness(record.title);
   const output = $("#testOutput");
   if (!harness) {
     output.textContent = "This problem does not have a built-in Python runner yet. Add one in app.js or use the editor as a scratchpad.";
@@ -1139,7 +2441,7 @@ async function runSelectedTests() {
   }
 
   const code = $("#codeEditor").value;
-  const key = problemId(selected);
+  const key = getProblemKey(record.title);
   state.codeByProblem[key] = code;
   saveState();
 
@@ -1154,6 +2456,7 @@ async function runSelectedTests() {
       body: JSON.stringify({
         code,
         fn: harness.fn,
+        className: harness.className,
         tests: harness.tests
       })
     });
@@ -1167,13 +2470,22 @@ async function runSelectedTests() {
   if (!payload.ok && payload.error) {
     output.textContent = payload.error;
     output.className = "test-output fail";
+    saveAttempt(record.title, code, 0, harness.tests.length, payload.error);
     renderCodexPrompt();
+    renderSolutionGuide();
     return;
   }
 
   const results = payload.results || [];
 
   const passed = results.filter((result) => result.pass).length;
+  saveAttempt(
+    record.title,
+    code,
+    passed,
+    results.length,
+    results.map((result) => `${result.pass ? "PASS" : "FAIL"} ${result.index}`).join(", ")
+  );
   output.className = `test-output ${passed === results.length ? "pass" : "fail"}`;
   output.innerHTML = `
     <strong>${passed}/${results.length} tests passed</strong>
@@ -1185,6 +2497,20 @@ async function runSelectedTests() {
     `).join("")}
   `;
   renderCodexPrompt();
+  renderSolutionGuide();
+}
+
+function saveAttempt(problem, code, passed, total, summary) {
+  const key = getProblemKey(problem);
+  const attempts = state.attemptsByProblem[key] || [];
+  state.attemptsByProblem[key] = [{
+    at: new Date().toISOString(),
+    passed,
+    total,
+    summary,
+    code
+  }, ...attempts].slice(0, 20);
+  saveState();
 }
 
 function animateVisual() {
@@ -1200,12 +2526,16 @@ function animateVisual() {
 
 function buildCodexPrompt() {
   const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
-  const visual = visualModels[inferVisualKey(selected)];
+  const record = getProblemRecord(selected);
+  const visual = getProblemVisual(record.title);
   const question = $("#codexQuestion")?.value.trim() || "Help me debug or improve this solution.";
-  const code = $("#codeEditor")?.value || getEditorCode(selected);
+  const code = $("#codeEditor")?.value || getEditorCode(record.title);
   const testOutput = $("#testOutput")?.innerText || "";
   return [
-    `Problem: ${selected}`,
+    `Problem: ${record.title}`,
+    record.url ? `URL: ${record.url}` : "",
+    record.difficulty ? `Difficulty: ${record.difficulty}` : "",
+    record.topic ? `Topic: ${record.topic}` : "",
     `Pattern: ${visual.pattern} - ${visual.title}`,
     `Question: ${question}`,
     "",
@@ -1218,15 +2548,16 @@ function buildCodexPrompt() {
     testOutput || "No tests run yet.",
     "",
     "Please explain visually and step by step. Focus on the invariant, edge cases, and complexity."
-  ].join("\n");
+  ].filter((line, index, lines) => line || lines[index - 1] !== "").join("\n");
 }
 
 function renderCodexPrompt() {
   const preview = $("#codexPromptPreview");
   if (!preview) return;
   const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
-  const visual = visualModels[inferVisualKey(selected)];
-  preview.textContent = `Ready to ask about ${selected}. Context will include ${visual.pattern}, your code, and latest test output.`;
+  const record = getProblemRecord(selected);
+  const visual = getProblemVisual(record.title);
+  preview.textContent = `Ready to ask about ${record.title}. Context will include ${visual.pattern}, your code, and latest test output.`;
 }
 
 async function copyCodexPrompt() {
@@ -1238,6 +2569,92 @@ async function copyCodexPrompt() {
   } catch {
     window.prompt("Copy this prompt into Codex:", prompt);
   }
+}
+
+function selectPlan(planId) {
+  const plan = state.plans.find((item) => item.id === planId);
+  if (!plan) return;
+  state.activePlanId = plan.id;
+  state.activePhase = 0;
+  state.selectedProblem = "";
+  state.selectedProblemId = "";
+  stopVisualPlayback();
+  const firstTask = plan.phases[0]?.days[0]?.tasks[0];
+  if (firstTask) {
+    const record = plan.problems[firstTask] || makeProblemRecord(firstTask);
+    state.selectedProblem = record.title;
+    state.selectedProblemId = record.id;
+  }
+  saveState();
+  render();
+}
+
+function renderPlanControls() {
+  const planSelect = $("#planSelect");
+  const templateSelect = $("#templateSelect");
+  planSelect.innerHTML = "";
+  state.plans.forEach((plan) => {
+    const option = document.createElement("option");
+    option.value = plan.id;
+    option.textContent = plan.title;
+    option.selected = plan.id === getActivePlan().id;
+    planSelect.appendChild(option);
+  });
+
+  templateSelect.innerHTML = "";
+  problemSetTemplates.forEach((template) => {
+    const option = document.createElement("option");
+    option.value = template.id;
+    option.textContent = template.title;
+    templateSelect.appendChild(option);
+  });
+
+  $("#deletePlan").disabled = Boolean(getActivePlan().builtIn);
+}
+
+function createPlanFromSelectedTemplate() {
+  const template = problemSetTemplates.find((item) => item.id === $("#templateSelect").value) || problemSetTemplates[0];
+  const plan = createTemplatePlan(template);
+  state.plans.push(plan);
+  selectPlan(plan.id);
+}
+
+function createNewBlankPlan() {
+  const plan = createBlankPlan();
+  const title = window.prompt("Name this problem set:", plan.title);
+  if (title === null) return;
+  plan.title = title.trim() || plan.title;
+  plan.phases[0].title = plan.title;
+  state.plans.push(plan);
+  selectPlan(plan.id);
+}
+
+function renameActivePlan() {
+  const plan = getActivePlan();
+  const title = window.prompt("Rename this plan:", plan.title);
+  if (title === null) return;
+  const next = title.trim();
+  if (!next) return;
+  plan.title = next;
+  if (plan.phases.length === 1) plan.phases[0].title = next;
+  saveState();
+  render();
+}
+
+function deleteActivePlan() {
+  const plan = getActivePlan();
+  if (plan.builtIn || state.plans.length <= 1) return;
+  if (!window.confirm(`Delete "${plan.title}"? Progress for this plan will be removed.`)) return;
+  state.plans = state.plans.filter((item) => item.id !== plan.id);
+  Object.keys(state.progress).forEach((key) => {
+    if (key.startsWith(`${plan.id}:`)) delete state.progress[key];
+  });
+  state.activePlanId = state.plans[0].id;
+  state.activePhase = 0;
+  state.selectedProblem = "";
+  state.selectedProblemId = "";
+  saveState();
+  render();
 }
 
 function renderPhaseTabs() {
@@ -1261,15 +2678,21 @@ function renderPhaseTabs() {
 
 function renderDayTabs() {
   const phase = getActivePhase();
+  const key = phaseKey(phase);
   const tabs = $("#dayTabs");
   tabs.innerHTML = "";
   phase.days.forEach((day, index) => {
+    const done = day.tasks.filter((task) => isProblemDone(getProblemRecord(task).title)).length;
+    const total = day.tasks.length;
     const button = document.createElement("button");
-    button.className = `day-button${index === (state.activeDayByPhase[phase.id] || 0) ? " active" : ""}`;
-    button.textContent = day.label;
+    button.className = `day-button${index === (state.activeDayByPhase[key] || 0) ? " active" : ""}`;
+    button.innerHTML = `
+      <span>${escapeHtml(day.label)}<small>${escapeHtml(day.title)}</small></span>
+      <strong>${done}/${total}</strong>
+    `;
     button.setAttribute("role", "tab");
     button.addEventListener("click", () => {
-      state.activeDayByPhase[phase.id] = index;
+      state.activeDayByPhase[key] = index;
       if (day.tasks[0]) setSelectedProblem(day.tasks[0]);
       saveState();
       render();
@@ -1287,15 +2710,16 @@ function renderDay() {
   const list = $("#taskList");
   list.innerHTML = "";
   day.tasks.forEach((task) => {
+    const record = getProblemRecord(task);
     const item = document.createElement("li");
-    item.className = `check-row${isProblemDone(task) ? " done" : ""}${state.selectedProblem === task ? " selected" : ""}`;
-    item.innerHTML = `<input type="checkbox" ${isProblemDone(task) ? "checked" : ""} aria-label="${task}"><button type="button">${task}</button>`;
+    item.className = `check-row${isProblemDone(record.title) ? " done" : ""}${state.selectedProblemId === record.id ? " selected" : ""}`;
+    item.innerHTML = `<input type="checkbox" ${isProblemDone(record.title) ? "checked" : ""} aria-label="${record.title}"><button type="button">${record.title}</button>`;
     item.querySelector("input").addEventListener("change", (event) => {
-      state.progress[problemId(task)] = event.target.checked;
+      state.progress[getProblemKey(record.title)] = event.target.checked;
       saveState();
       render();
     });
-    item.querySelector("button").addEventListener("click", () => setSelectedProblem(task));
+    item.querySelector("button").addEventListener("click", () => setSelectedProblem(record.title));
     list.appendChild(item);
   });
 }
@@ -1314,23 +2738,35 @@ function renderFocus() {
 function renderProblemList() {
   const list = $("#problemList");
   list.innerHTML = "";
-  getProblems(getActivePhase()).forEach((item) => {
-    const row = document.createElement("label");
-    row.className = `problem-row${state.selectedProblem === item.problem ? " selected" : ""}`;
+  getActiveBlockProblems().forEach((item) => {
+    const record = getProblemRecord(item.problem);
+    const metadata = [
+      `<span class="difficulty-pill ${escapeHtml((record.difficulty || "").toLowerCase())}">${escapeHtml(record.difficulty || "Any")}</span>`,
+      `<span>${escapeHtml(record.topic || item.title)}</span>`
+    ];
+    if (record.frequency !== null && record.frequency !== undefined) {
+      metadata.push(`<span>Freq ${escapeHtml(record.frequencyLabel || record.frequency)}</span>`);
+    }
+    if (record.companies.length) {
+      metadata.push(`<span>${escapeHtml(record.companies.slice(0, 3).join(", "))}</span>`);
+    }
+    const row = document.createElement("div");
+    row.className = `problem-row${state.selectedProblemId === record.id ? " selected" : ""}`;
     row.innerHTML = `
-      <input type="checkbox" ${isProblemDone(item.problem) ? "checked" : ""} aria-label="${item.problem}">
-      <span>
-        <strong>${item.problem}</strong>
-        <small>${item.title}</small>
-      </span>
+      <input type="checkbox" ${isProblemDone(record.title) ? "checked" : ""} aria-label="${escapeHtml(record.title)}">
+      <button type="button" class="problem-main">
+        <strong>${escapeHtml(record.title)}</strong>
+        <span class="problem-meta">${metadata.join("")}</span>
+      </button>
       <button type="button" class="text-button">Practice</button>
     `;
     row.querySelector("input").addEventListener("change", (event) => {
-      state.progress[item.problemId] = event.target.checked;
+      state.progress[getProblemKey(record.title)] = event.target.checked;
       saveState();
       render();
     });
-    row.querySelector("button").addEventListener("click", () => setSelectedProblem(item.problem));
+    row.querySelector(".problem-main").addEventListener("click", () => setSelectedProblem(record.title));
+    row.querySelector(".text-button").addEventListener("click", () => setSelectedProblem(record.title));
     list.appendChild(row);
   });
 }
@@ -1338,10 +2774,12 @@ function renderProblemList() {
 function renderCodingPanel() {
   const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
   if (selected && !state.selectedProblem) setSelectedProblem(selected);
-  const selectedId = problemId(selected);
-  $("#selectedProblemLabel").textContent = selected || "No problem selected";
+  const record = getProblemRecord(selected);
+  const selectedId = getProblemKey(record.title);
+  $("#selectedProblemLabel").textContent = record.title || "No problem selected";
   renderProblemBrief();
   renderVisualModel();
+  renderSolutionGuide();
   const list = $("#codingSteps");
   list.innerHTML = "";
   codingSteps.forEach((step, index) => {
@@ -1359,16 +2797,44 @@ function renderCodingPanel() {
   $("#scratchpad").value = state.scratchpads[selectedId] || "";
 }
 
+function problemSignalLabels(record) {
+  const labels = [];
+  if (record.frequency !== null && record.frequency !== undefined) {
+    labels.push(`Frequency ${record.frequencyLabel || record.frequency}`);
+  }
+  if (record.companies.length) {
+    labels.push(`Companies: ${record.companies.slice(0, 5).join(", ")}${record.companies.length > 5 ? ` +${record.companies.length - 5}` : ""}`);
+  }
+  if (labels.length && record.source) labels.push(`Source: ${record.source}`);
+  return labels;
+}
+
+function renderProblemSignals(record) {
+  const signals = $("#problemSignals");
+  if (!signals) return;
+  signals.innerHTML = "";
+  problemSignalLabels(record).forEach((label) => {
+    const pill = document.createElement("span");
+    pill.className = "signal-pill";
+    pill.textContent = label;
+    signals.appendChild(pill);
+  });
+}
+
 function renderProblemBrief() {
   const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
-  const harness = getHarness(selected);
-  const brief = problemBriefs[selected] || {
-    url: "#",
-    goal: "Custom practice item. Add your own problem details in app.js when you want a full built-in brief.",
-    input: "Custom input.",
-    output: "Custom output.",
-    edges: ["Define edge cases before coding."],
-    hints: ["Identify the pattern first.", "Write a small test before implementing."]
+  const record = getProblemRecord(selected);
+  const harness = getHarness(record.title);
+  const visual = getProblemVisual(record.title);
+  const brief = problemBriefs[record.title] || problemBriefs[getProblemTitle(record.title)] || {
+    url: record.url || "#",
+    goal: [record.difficulty, record.topic, record.focus || "Generic LeetCode practice item."]
+      .filter(Boolean)
+      .join(" · "),
+    input: "Use the LeetCode prompt for exact input constraints.",
+    output: "Return the value requested by the problem statement.",
+    edges: ["Clarify empty input and boundary sizes.", "Test one minimal case.", "Test one case that breaks the obvious brute force."],
+    hints: [record.focus || "Identify the pattern before coding.", `Likely pattern: ${visual.pattern}.`]
   };
   $("#problemGoal").textContent = brief.goal;
   $("#problemInput").textContent = brief.input;
@@ -1376,6 +2842,7 @@ function renderProblemBrief() {
   const link = $("#leetcodeLink");
   link.href = brief.url;
   link.hidden = brief.url === "#";
+  renderProblemSignals(record);
 
   const edges = $("#problemEdges");
   edges.innerHTML = "";
@@ -1414,16 +2881,33 @@ function renderProblemBrief() {
 function renderPriority() {
   const list = $("#priorityList");
   list.innerHTML = "";
-  let done = 0;
-  priorityProblems.forEach((problem) => {
-    if (isProblemDone(problem)) done += 1;
-    const item = document.createElement("li");
-    item.className = isProblemDone(problem) ? "done" : "";
-    item.innerHTML = `<button type="button">${problem}</button>`;
-    item.querySelector("button").addEventListener("click", () => setSelectedProblem(problem));
-    list.appendChild(item);
+  const candidates = allPhases()
+    .flatMap((phase) => getProblems(phase))
+    .filter((item) => !isProblemDone(item.problem))
+    .sort((a, b) => {
+      const rank = { Hard: 0, Medium: 1, Easy: 2 };
+      return (rank[a.problemRecord.difficulty] ?? 3) - (rank[b.problemRecord.difficulty] ?? 3);
+    })
+    .slice(0, 8);
+  candidates.forEach((candidate) => {
+    const record = candidate.problemRecord;
+    const location = findProblemLocation(record.title);
+    const meta = [
+      location?.phase?.title?.replace(/^Stage\s*/, "S") || "Stage",
+      candidate.title,
+      record.difficulty,
+    ].filter(Boolean).join(" · ");
+    const row = document.createElement("li");
+    row.innerHTML = `
+      <button type="button">
+        <strong>${escapeHtml(candidate.problem)}</strong>
+        <small>${escapeHtml(meta)}</small>
+      </button>
+    `;
+    row.querySelector("button").addEventListener("click", () => setSelectedProblem(candidate.problem));
+    list.appendChild(row);
   });
-  $("#priorityCount").textContent = `${done}/${priorityProblems.length} done`;
+  $("#priorityCount").textContent = `${candidates.length} next`;
 }
 
 function getPhaseScore(phase) {
@@ -1434,8 +2918,8 @@ function getPhaseScore(phase) {
 
 function getOverallScore() {
   const problems = allPhases().flatMap((phase) => getProblems(phase));
-  const unique = [...new Map(problems.map((item) => [item.problemId, item.problem])).values()];
-  const done = unique.filter((problem) => isProblemDone(problem)).length;
+  const unique = [...new Map(problems.map((item) => [item.problemId, item])).values()];
+  const done = unique.filter((item) => isProblemDone(item.problem)).length;
   return { done, total: unique.length, percent: unique.length ? Math.round((done / unique.length) * 100) : 0 };
 }
 
@@ -1484,8 +2968,9 @@ function resetTimer() {
 }
 
 function pickProblem() {
-  const problems = getProblems(getActivePhase()).filter((item) => !isProblemDone(item.problem));
-  const pool = problems.length ? problems : getProblems(getActivePhase());
+  const blockProblems = getActiveBlockProblems();
+  const problems = blockProblems.filter((item) => !isProblemDone(item.problem));
+  const pool = problems.length ? problems : blockProblems;
   const selected = pool[Math.floor(Math.random() * pool.length)];
   if (selected) setSelectedProblem(selected.problem);
 }
@@ -1493,15 +2978,38 @@ function pickProblem() {
 function renderPhaseOptions() {
   const select = $("#phaseInput");
   select.innerHTML = "";
-  allPhases().forEach((phase) => {
+  allPhases().forEach((phase, index) => {
     const option = document.createElement("option");
     option.value = phase.id;
     option.textContent = `${phase.date} - ${phase.title}`;
+    option.selected = index === state.activePhase;
+    select.appendChild(option);
+  });
+  renderDayOptions();
+}
+
+function renderDayOptions() {
+  const phaseId = $("#phaseInput").value || getActivePhase().id;
+  const phase = allPhases().find((item) => item.id === phaseId) || getActivePhase();
+  const activeDay = getActiveDay();
+  const select = $("#dayInput");
+  select.innerHTML = "";
+  phase.days.forEach((day) => {
+    const option = document.createElement("option");
+    option.value = day.id;
+    option.textContent = `${day.label} - ${day.title}`;
+    option.selected = day.id === activeDay?.id;
     select.appendChild(option);
   });
 }
 
 function bindEvents() {
+  $("#planSelect").addEventListener("change", (event) => selectPlan(event.target.value));
+  $("#newBlankPlan").addEventListener("click", createNewBlankPlan);
+  $("#createFromTemplate").addEventListener("click", createPlanFromSelectedTemplate);
+  $("#renamePlan").addEventListener("click", renameActivePlan);
+  $("#deletePlan").addEventListener("click", deleteActivePlan);
+  $("#phaseInput").addEventListener("change", renderDayOptions);
   $("#startTimer").addEventListener("click", startTimer);
   $("#pauseTimer").addEventListener("click", pauseTimer);
   $("#resetTimer").addEventListener("click", resetTimer);
@@ -1516,28 +3024,34 @@ function bindEvents() {
   $("#addProblemForm").addEventListener("submit", (event) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const problem = {
+    const plan = getActivePlan();
+    const phase = plan.phases.find((item) => item.id === String(form.get("phase"))) || getActivePhase();
+    const day = phase.days.find((item) => item.id === String(form.get("day"))) || getActiveDay();
+    const record = makeProblemRecord(String(form.get("problem")).trim(), {
       topic: String(form.get("topic")).trim(),
-      name: String(form.get("problem")).trim(),
-      focus: String(form.get("focus")).trim(),
-      phaseId: String(form.get("phase"))
-    };
-    if (!problem.topic || !problem.name) return;
-    state.customProblems.push(problem);
-    setSelectedProblem(problem.name);
+      url: String(form.get("url")).trim(),
+      difficulty: String(form.get("difficulty")).trim(),
+      focus: String(form.get("focus")).trim()
+    });
+    if (!record.topic || !record.title) return;
+    plan.problems[record.id] = record;
+    if (!day.tasks.includes(record.id) && !day.tasks.includes(record.title)) day.tasks.push(record.id);
+    if (record.topic && !phase.focus.includes(record.topic)) phase.focus.push(record.topic);
+    if (record.topic && !plan.focus.includes(record.topic)) plan.focus.push(record.topic);
+    setSelectedProblem(record.title);
     event.currentTarget.reset();
     $("#addPanel").hidden = true;
     saveState();
     render();
   });
   $("#scratchpad").addEventListener("input", (event) => {
-    const key = problemId(state.selectedProblem || "");
+    const key = state.selectedProblem ? getProblemKey(state.selectedProblem) : "";
     if (!key) return;
     state.scratchpads[key] = event.target.value;
     saveState();
   });
   $("#codeEditor").addEventListener("input", (event) => {
-    const key = problemId(state.selectedProblem || "");
+    const key = state.selectedProblem ? getProblemKey(state.selectedProblem) : "";
     if (!key) return;
     state.codeByProblem[key] = event.target.value;
     updateEditorGutter();
@@ -1561,7 +3075,7 @@ function bindEvents() {
   $("#resetCode").addEventListener("click", () => {
     const selected = state.selectedProblem || getActiveDay().tasks[0] || "";
     const harness = getHarness(selected);
-    const key = problemId(selected);
+    const key = getProblemKey(selected);
     state.codeByProblem[key] = harness ? harness.stub : getEditorCode(selected);
     saveState();
     renderCodeEditor();
@@ -1579,7 +3093,7 @@ function bindEvents() {
   });
   $("#resetProgress").addEventListener("click", () => {
     if (!window.confirm("Reset all progress, custom problems, notes, code, and scratchpads?")) return;
-    state = { ...defaultState };
+    state = initialState();
     saveState();
     render();
   });
@@ -1590,16 +3104,13 @@ function bindEvents() {
       $("#exportData").textContent = "Copied";
       window.setTimeout(() => ($("#exportData").textContent = "Export"), 1200);
     } catch {
-      window.prompt("Copy your prep data:", payload);
+      window.prompt("Copy your solver data:", payload);
     }
-  });
-  $("#logoutButton").addEventListener("click", async () => {
-    await fetch("/api/logout", { method: "POST" }).catch(() => {});
-    window.location.href = "/login.html";
   });
 }
 
 function render() {
+  renderPlanControls();
   const phase = getActivePhase();
   $("#phaseDate").textContent = phase.date;
   $("#phaseTitle").textContent = phase.title;

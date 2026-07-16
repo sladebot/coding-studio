@@ -3,17 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Coding Practice Studio</title>
+    <title>LeetCode Staged Solver</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <header class="topbar">
       <div>
-        <p class="eyebrow">Personal coding practice</p>
-        <h1>Coding Practice Studio</h1>
+        <p class="eyebrow">Staged problem solving</p>
+        <h1>LeetCode Staged Solver</h1>
       </div>
       <div class="top-actions">
-        <button class="ghost-button" id="logoutButton">Logout</button>
         <button class="ghost-button" id="exportData">Export</button>
         <button class="icon-button danger" id="resetProgress" title="Reset saved progress" aria-label="Reset saved progress">
           <span aria-hidden="true">↺</span>
@@ -22,7 +21,7 @@
     </header>
 
     <main class="app-shell">
-      <aside class="sidebar" aria-label="Prep navigation">
+      <aside class="sidebar" aria-label="Problem set navigation">
         <section class="progress-panel">
           <div class="progress-header">
             <span>Overall Completion</span>
@@ -32,69 +31,95 @@
           <p id="progressSummary">0 of 0 problems completed</p>
         </section>
 
-        <nav class="phase-tabs" id="phaseTabs" aria-label="Plan phases"></nav>
+        <details class="side-details" open>
+          <summary>Problem sets</summary>
+          <div class="set-controls" aria-label="Problem sets">
+            <label class="field-label" for="planSelect">Problem Set</label>
+            <select id="planSelect"></select>
+            <details class="manage-sets">
+              <summary>Manage sets</summary>
+              <div class="button-row">
+                <button id="newBlankPlan" class="secondary-button" type="button">New set</button>
+                <button id="renamePlan" class="secondary-button" type="button">Rename</button>
+                <button id="deletePlan" class="secondary-button" type="button">Delete</button>
+              </div>
+              <div class="template-row">
+                <select id="templateSelect" aria-label="Template plan"></select>
+                <button id="createFromTemplate" class="secondary-button" type="button">Use template</button>
+              </div>
+            </details>
+          </div>
+          <nav class="phase-tabs" id="phaseTabs" aria-label="Stages"></nav>
+        </details>
 
-        <section class="quick-list">
+        <details class="side-details">
+          <summary>Priority List</summary>
           <div class="section-head compact">
-            <h2>Priority List</h2>
             <span id="priorityCount">0 done</span>
           </div>
           <ol id="priorityList"></ol>
-        </section>
+        </details>
       </aside>
 
       <section class="workspace">
-        <section class="phase-head">
-          <div>
-            <p class="eyebrow" id="phaseDate">May 12-16</p>
-            <h2 id="phaseTitle">Core Coding Week</h2>
-            <p id="phaseSummary">Focused daily practice before the coding screen.</p>
+        <details class="today-panel" open>
+          <summary>
+            <span>
+              <span class="eyebrow" id="phaseDate">Problems 1-100</span>
+              <strong id="phaseTitle">Stage 1: Core 100</strong>
+            </span>
+            <span class="phase-score compact-score">
+              <span id="phaseCompleted">0/0</span>
+              <small>done</small>
+            </span>
+          </summary>
+          <div class="stage-brief">
+            <p id="phaseSummary">Work through a focused set without flattening every problem into one list.</p>
+            <div class="focus-strip" id="focusStrip" aria-label="Focus patterns"></div>
           </div>
-          <div class="phase-score">
-            <span id="phaseCompleted">0/0</span>
-            <small>problems done</small>
-          </div>
-        </section>
-
-        <div class="focus-strip" id="focusStrip" aria-label="Focus patterns"></div>
-
-        <section class="planner-grid">
-          <div class="calendar-panel">
-            <div class="section-head">
-              <h3>Daily Steps</h3>
-              <div class="segmented" id="dayTabs" role="tablist" aria-label="Days"></div>
-            </div>
-            <article class="day-card">
-              <div class="day-topline">
-                <div>
-                  <p class="eyebrow" id="dayTime">60-90 min</p>
-                  <h4 id="dayTitle">Binary Search Patterns</h4>
+          <div class="today-content">
+            <div>
+              <div class="section-head">
+                <h3>Blocks</h3>
+                <div class="segmented" id="dayTabs" role="tablist" aria-label="Blocks"></div>
+              </div>
+              <article class="day-card">
+                <div class="day-topline">
+                  <div>
+                    <p class="eyebrow" id="dayTime">60-90 min</p>
+                    <h4 id="dayTitle">Binary Search Patterns</h4>
+                  </div>
+                  <span class="date-pill" id="dayDate">Wed May 13</span>
                 </div>
-                <span class="date-pill" id="dayDate">Wed May 13</span>
-              </div>
-              <ul class="task-list" id="taskList"></ul>
-              <div class="micro-drill">
-                <strong>Focus</strong>
-                <p id="dayFocus">Keep answer while using left <= right.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="timer-panel">
-            <div class="timer-display" id="timerDisplay">45:00</div>
-            <div class="timer-controls">
-              <button id="startTimer">Start</button>
-              <button id="pauseTimer" class="secondary-button">Pause</button>
-              <button id="resetTimer" class="secondary-button">Reset</button>
+                <ul class="task-list" id="taskList"></ul>
+                <div class="micro-drill">
+                  <strong>Focus</strong>
+                  <p id="dayFocus">Keep answer while using left <= right.</p>
+                </div>
+              </article>
             </div>
-            <div class="strategy" id="strategyList"></div>
+
+            <div class="timer-panel compact-timer">
+              <div class="timer-row">
+                <div class="timer-display" id="timerDisplay">45:00</div>
+                <div class="timer-controls">
+                  <button id="startTimer">Start</button>
+                  <button id="pauseTimer" class="secondary-button">Pause</button>
+                  <button id="resetTimer" class="secondary-button">Reset</button>
+                </div>
+              </div>
+              <details class="strategy-details">
+                <summary>Run timing</summary>
+                <div class="strategy" id="strategyList"></div>
+              </details>
+            </div>
           </div>
-        </section>
+        </details>
 
         <section class="practice-grid">
           <div class="practice-panel">
             <div class="section-head">
-              <h3>Problems</h3>
+              <h3>Block Problems</h3>
               <div class="button-row">
                 <button id="pickProblem" class="secondary-button">Pick one</button>
                 <button id="showAddProblem" class="secondary-button">Add problem</button>
@@ -124,6 +149,7 @@
                   <dd id="problemOutput">-</dd>
                 </div>
               </dl>
+              <div class="signal-row" id="problemSignals"></div>
               <div class="brief-columns">
                 <div>
                   <strong>Edge cases</strong>
@@ -169,23 +195,33 @@
               </div>
               <div class="test-output" id="testOutput">Select a supported coding problem and run the sample tests.</div>
             </section>
-            <section class="codex-card" aria-label="Codex question helper">
+            <details class="solution-card">
+              <summary>Solution Guide & Attempts</summary>
+              <div class="solution-layout">
+                <div class="solution-guide" id="solutionGuide"></div>
+                <div class="attempt-history" id="attemptHistory"></div>
+              </div>
+            </details>
+            <details class="codex-card" aria-label="Codex question helper">
+              <summary>Ask Codex</summary>
               <div class="section-head compact">
-                <h4>Ask Codex</h4>
                 <button id="copyCodexPrompt" class="secondary-button" type="button">Copy prompt</button>
               </div>
               <textarea id="codexQuestion" rows="4" placeholder="Ask about the current problem, your approach, a bug, or complexity."></textarea>
               <div class="test-output neutral" id="codexPromptPreview">Your prompt will include the selected problem, pattern, code, and latest test output.</div>
-            </section>
-            <div class="step-list" id="codingSteps"></div>
-            <label class="field-label" for="scratchpad">Solution scratchpad</label>
-            <textarea id="scratchpad" rows="11" spellcheck="false" placeholder="Clarify assumptions, sketch approach, then code or paste your final Python solution here."></textarea>
+            </details>
+            <details class="secondary-work">
+              <summary>Checklist and scratchpad</summary>
+              <div class="step-list" id="codingSteps"></div>
+              <label class="field-label" for="scratchpad">Solution scratchpad</label>
+              <textarea id="scratchpad" rows="11" spellcheck="false" placeholder="Clarify assumptions, sketch approach, then code or paste your final Python solution here."></textarea>
+            </details>
           </div>
         </section>
 
         <section class="add-panel" id="addPanel" hidden>
           <div class="section-head">
-            <h3>Add Topic or Problem</h3>
+            <h3>Add Problem</h3>
             <button id="hideAddProblem" class="secondary-button">Close</button>
           </div>
           <form id="addProblemForm" class="add-form">
@@ -198,24 +234,41 @@
               <input id="problemInput" name="problem" required placeholder="e.g. 300. Longest Increasing Subsequence">
             </label>
             <label>
+              LeetCode URL
+              <input id="urlInput" name="url" type="url" placeholder="https://leetcode.com/problems/...">
+            </label>
+            <label>
+              Difficulty
+              <select id="difficultyInput" name="difficulty">
+                <option value="">Any</option>
+                <option>Easy</option>
+                <option>Medium</option>
+                <option>Hard</option>
+              </select>
+            </label>
+            <label>
               Focus note
               <input id="focusInput" name="focus" placeholder="What should you practice on this problem?">
             </label>
             <label>
-              Phase
+              Stage
               <select id="phaseInput" name="phase"></select>
             </label>
-            <button type="submit">Add to Plan</button>
+            <label>
+              Block
+              <select id="dayInput" name="day"></select>
+            </label>
+            <button type="submit">Add to Set</button>
           </form>
         </section>
 
-        <section class="notes-panel">
+        <details class="notes-panel">
+          <summary>Weak Areas & Notes</summary>
           <div class="section-head">
-            <h3>Weak Areas & Interview Notes</h3>
             <button id="clearNotes" class="secondary-button">Clear</button>
           </div>
-          <textarea id="notes" rows="7" placeholder="Track missed edge cases, slow patterns, and problems to redo on May 20."></textarea>
-        </section>
+          <textarea id="notes" rows="7" placeholder="Track missed edge cases, slow patterns, and problems to redo."></textarea>
+        </details>
       </section>
     </main>
 
