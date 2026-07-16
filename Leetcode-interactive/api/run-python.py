@@ -16,6 +16,68 @@ namespace = {}
 
 try:
     exec(payload["code"], namespace)
+
+    def normalize(value, unordered=False):
+        if not unordered:
+            return value
+
+        def canonical(item):
+            if isinstance(item, list):
+                return sorted(canonical(child) for child in item)
+            return json.dumps(item, sort_keys=True)
+
+        return canonical(value)
+
+    def matches(actual, expected, unordered=False):
+        if expected == "__ANY__":
+            return True
+        if unordered:
+            return normalize(actual, True) == normalize(expected, True)
+        if isinstance(actual, list) and isinstance(expected, list):
+            return len(actual) == len(expected) and all(matches(left, right) for left, right in zip(actual, expected))
+        return actual == expected
+
+    def expected_passed(actual, test):
+        if "expectedOneOf" in test:
+            return actual in test["expectedOneOf"]
+        return matches(actual, test["expected"], test.get("unordered", False))
+
+    if payload.get("className"):
+        target_class = namespace.get(payload["className"])
+        if target_class is None:
+            raise NameError(f"Could not find class {payload['className']}. Keep the LeetCode-style class name unchanged.")
+
+        results = []
+        for index, test in enumerate(payload["tests"], start=1):
+            try:
+                instance = None
+                actual = []
+                for operation, args in zip(test["operations"], test["args"]):
+                    resolved_args = [actual[-1] if arg == "__PREV__" else arg for arg in args]
+                    if operation == payload["className"]:
+                        instance = target_class(*resolved_args)
+                        actual.append(None)
+                    else:
+                        actual.append(getattr(instance, operation)(*resolved_args))
+                passed = expected_passed(actual, test)
+                results.append({
+                    "index": index,
+                    "pass": passed,
+                    "actual": actual,
+                    "expected": test["expected"],
+                })
+            except Exception:
+                results.append({
+                    "index": index,
+                    "pass": False,
+                    "actual": None,
+                    "expected": test.get("expected"),
+                    "error": traceback.format_exc(limit=4),
+                })
+
+        print(json.dumps({"ok": True, "results": results}))
+        sys.exit(0)
+
     solution_class = namespace.get("Solution")
     if solution_class is not None:
         target = getattr(solution_class(), payload["fn"], None)
@@ -25,17 +87,15 @@ try:
     if not callable(target):
         raise NameError(f"Could not find Solution.{payload['fn']}(...). Keep the LeetCode-style method name unchanged.")
 
-    def normalize(value, unordered=False):
-        if not unordered:
-            return value
-        return sorted(json.dumps(item, sort_keys=True) for item in value)
-
     results = []
     for index, test in enumerate(payload["tests"], start=1):
         try:
-            actual = target(*test["args"])
+            args = test["args"]
+            actual = target(*args)
+            if "mutatesArg" in test:
+                actual = args[test["mutatesArg"]]
             expected = test["expected"]
-            passed = normalize(actual, test.get("unordered", False)) == normalize(expected, test.get("unordered", False))
+            passed = expected_passed(actual, test)
             results.append({
                 "index": index,
                 "pass": passed,
